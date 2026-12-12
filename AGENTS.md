@@ -5,32 +5,35 @@ Aplicación móvil **Offline First** de generación, gestión y validación de t
 ## Fuentes de verdad (en este orden)
 
 1. `INDICACIONES-RETO/` (`parte1.md`–`parte5.md`) y `CONTEXTO.md` — enunciado oficial del reto *Beyond the Browser*, protocolo `P01`–`P10`, rúbrica y reglas reales del negocio.
-2. `docs/ADR/` — decisiones arquitectónicas aceptadas (*pendiente de creación al elegir el stack móvil y backend*).
-3. `docs/SAD/` — arquitectura física, vistas C4, esquemas de datos y contratos detallados (*pendiente de creación tras los ADR*).
+2. `docs/ADR/` — decisiones arquitectónicas aceptadas (`ADR-001` a `ADR-004`: Flutter Ruta A, SQLite + Keystore + sync idempotente, FastAPI + PostgreSQL 16 en Docker Compose + builder APK opcional, tokens QR CSPRNG de 256 bits y centavos enteros `+8%`).
+3. `docs/SAD/` — arquitectura física (`01`–`05`): vistas C4, flujos Offline First, esquemas PostgreSQL/SQLite, contratos REST `/api/v1/*` y despliegue/seguridad.
 4. `docs/SRS/` — requisitos funcionales (`RF-001`–`RF-016` ↔ `RF01`–`RF12`), no funcionales (`RNF01`–`RNF11`), contratos lógicos y plan de pruebas (`P01`–`P10`, `D01`–`D03`).
 
-Si existe contradicción entre documentos, señálala explícitamente; no la resuelvas en silencio. Mientras no exista un `ADR` aprobado con el stack definitivo, **no asumas ni instales un framework móvil o backend por cuenta propia**.
+Si existe contradicción entre documentos, señálala explícitamente; no la resuelvas en silencio ni introduzcas tecnologías fuera de lo aprobado en `docs/ADR/`.
 
 ## Estado actual del repo
 
-El proyecto se encuentra en **Fase 1 (Especificación y preparación agéntica)**:
-- `docs/SRS/` (`README.md` y capítulos `01`–`06`) está completo y es deliberadamente **agnóstico al stack**.
-- Falta decidir con el equipo la ruta móvil permitida (**Ruta A: Flutter**, **Ruta B: React Native**, **Ruta C: Capacitor / Ionic** o **Ruta D: PWA con APK**) y el stack del backend para redactar `docs/ADR/`, `docs/SAD/`, `docs/wireframes/` y `docs/planificacion/`.
-- Aún no existen los directorios `mobile/` ni `backend/`. Consulta siempre `.agents/STATE.md` antes de asumir que un servicio, paquete o comando ya existe.
+El proyecto completó su arquitectura base (**SRS + ADR + SAD**):
+- **Stack canónico aprobado:**
+  - **Cliente móvil (`mobile/`, APK nativa Android):** **Flutter 3.x (Dart 3 · Ruta A)** en 4 capas, `go_router`, `dio` (timeouts finitos `4 s` / `8 s`), `sqflite` (SQLite ACID en disco), `flutter_secure_storage` (Android Keystore), `qr_flutter`, `mobile_scanner` y `connectivity_plus`. **Nunca** corre como contenedor web en producción; se instala como `stampgo.apk` nativa en Android (`RF01`, `RNF11`), contando opcionalmente con un contenedor efímero `flutter-apk-builder` (`--profile build`) solo para compilar el binario de forma reproducible.
+  - **Servicios remotos (`backend/` + `docker-compose.yml`):** **Python 3.12 + FastAPI** (`stampgo-api`, Pydantic v2 `422`, SQLAlchemy 2.0, Alembic, JWT/bcrypt) y **PostgreSQL 16** (`stampgo-db`).
+- `docs/SRS/`, `docs/ADR/` y `docs/SAD/` están completos y alineados. Restan `docs/wireframes/`, `docs/planificacion/` e inicializar el código de `backend/` y `mobile/`. Consulta siempre `.agents/STATE.md` antes de asumir que un servicio o comando ya está inicializado.
 
 ## Según la tarea, consulta
 
 | Tarea | Fuente obligatoria |
 | :--- | :--- |
 | Reglas de negocio reales (corte, comisión 8%, único punto de check-in) | `CONTEXTO.md` + `docs/SRS/01-introduccion-y-alcance.md` |
-| Arquitectura lógica en 4 capas, propiedad de datos y niveles Offline First | `docs/SRS/02-arquitectura-y-componentes.md` |
-| Requisitos `RF-001`–`RF-016`, mapa de pantallas `S01`–`S06` y contratos lógicos | `docs/SRS/03-requisitos-funcionales.md` |
-| Atributos `RNF01`–`RNF11` y soluciones inválidas del reto (§07) | `docs/SRS/04-requisitos-no-funcionales-y-despliegue.md` |
+| Vistas C4 (Contexto, Contenedores Android vs. Docker, Componentes Flutter/FastAPI) | `docs/SAD/01-vision-y-vistas-c4.md` + `docs/ADR/ADR-001` / `ADR-003` |
+| Máquinas de estado, secuencias Offline First, cola `PENDING_SYNC` y resiliencia | `docs/SAD/02-flujos-offline-y-resiliencia.md` + `docs/ADR/ADR-002` |
+| Esquemas PostgreSQL 16 / SQLite, contratos REST `/api/v1/*`, QR y tarjetas de prueba | `docs/SAD/03-datos-y-contratos.md` + `docs/ADR/ADR-004` |
+| Docker Compose, `.env.example`, compilación `stampgo.apk`, seguridad y logs (`RNF10`) | `docs/SAD/04-despliegue-observabilidad-y-seguridad.md` |
+| Requisitos `RF-001`–`RF-016` y pantallas `S01`–`S06` | `docs/SRS/03-requisitos-funcionales.md` |
 | Protocolo de supervivencia `P01`–`P10` y pruebas de dominio `D01`–`D03` | `docs/SRS/05-plan-de-pruebas.md` |
 | Entregables (`APK`, `README` de 14 puntos, video de 13 puntos, PDF) y rúbrica | `docs/SRS/06-entregables-y-rubrica.md` |
-| Desarrollo móvil Offline First, capas, persistencia, QR y cola de sync | `.agents/skills/mobile-offline-architecture/SKILL.md` |
+| Desarrollo móvil Flutter Offline First, capas, SQLite/Keystore, QR y sync | `.agents/skills/mobile-offline-architecture/SKILL.md` |
 | Diseño móvil UI/UX, tokens, ergonomía táctil, estados offline y pantallas `S01`–`S06` | `.agents/skills/mobile-ui-design/SKILL.md` |
-| Doble validación (cliente móvil + backend `422`), centavos, fechas y payload QR | `.agents/skills/data-validation/SKILL.md` |
+| Doble validación (Flutter + FastAPI `422`), centavos `+8%`, corte y payload QR | `.agents/skills/data-validation/SKILL.md` |
 
 ## Invariantes de arquitectura móvil y Offline First
 
@@ -42,7 +45,7 @@ El proyecto se encuentra en **Fase 1 (Especificación y preparación agéntica)*
 
 ## Comandos
 
-> Pendientes de definir en cuanto se apruebe el stack en `docs/ADR/`. No inventes comandos de compilación, lint o pruebas mientras `mobile/` y `backend/` no estén inicializados; regístralos en esta sección en el mismo cambio que inicialice cada módulo.
+> Stack definido en `docs/ADR/` (`Flutter 3` + `Python 3.12 / FastAPI` + `PostgreSQL 16` en `Docker Compose`), pendiente de inicializar los directorios `backend/` y `mobile/`. Al crear cada módulo, registra aquí los comandos exactos verificados (`docker compose`, `pytest`, `alembic`, `flutter test`, `flutter build apk --release` y `--profile build`).
 
 ## Al terminar un cambio
 
