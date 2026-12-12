@@ -1,0 +1,16 @@
+# Agent local caches and skill registry index
+.atl/
+
+# Environment secrets (keep .env.example tracked)
+.env
+.env.*
+!.env.example
+
+# Android signing keys and local properties
+*.jks
+*.keystore
+local.properties
+
+# OS / Editor metadata
+.DS_Store
+Thumbs.db
