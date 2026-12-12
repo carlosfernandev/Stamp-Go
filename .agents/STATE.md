@@ -1,6 +1,7 @@
 # Estado Actual del Proyecto (Handoff Vivo)
 
-- **Fase actual:** Fase 1 de Arquitectura prácticamente cerrada — `docs/SRS/`, `docs/ADR/` (`ADR-001`–`ADR-004`), `docs/SAD/` (`01`–`05`) y configuración agéntica (`AGENTS.md`, `.opencode/`, `.agents/`) completados sobre el stack definitivo (**Flutter · Ruta A** + **Python 3.12 / FastAPI** + **PostgreSQL 16** en **Docker Compose**). Pendiente redactar `docs/wireframes/WIREFRAMES.md` y `docs/planificacion/` (RACI + trazabilidad), o iniciar el scaffolding de `backend/` y `mobile/`.
+- **Fase actual:** Fase 1 de Arquitectura prácticamente cerrada — `docs/SRS/`, `docs/ADR/` (`ADR-001`–`ADR-004`), `docs/SAD/` (`01`–`05`) y configuración agéntica (`AGENTS.md`, `.opencode/`, `.agents/`) completados sobre el stack definitivo (**Flutter · Ruta A** + **Python 3.12 / FastAPI** + **PostgreSQL 16** en **Docker Compose**). El capítulo `03` del SRS quedó **modularizado por bloques funcionales (`B1`–`B4`)** en el último commit subido. Pendiente redactar `docs/wireframes/WIREFRAMES.md` y `docs/planificacion/` (RACI + trazabilidad), o iniciar el scaffolding de `backend/` y `mobile/` (aún inexistentes en el repo).
+- **Último commit subido:** `7d21978` — *clasificar requisitos funcionales por bloque* (2026-12-12 18:12 -0500, rama `main` = `origin/main`, 17 archivos, `+595`/`-538`). Árbol sin cambios previos a esta actualización de handoff.
 - **Última actualización:** 2026-12-12
 - **Fuentes de verdad de alcance:** `INDICACIONES-RETO/` (`parte1.md`–`parte5.md`, reto *Beyond the Browser*, pruebas `P01`–`P10` y rúbrica) y `CONTEXTO.md` (dominio real de **StampGo**).
 
@@ -17,10 +18,11 @@
 
 ## Documentación lista (`docs/`)
 
-- [x] **SRS** (`docs/SRS/README.md`, capítulos `01`–`06` y bloques `docs/SRS/03-requisitos-funcionales/B1`–`B4`): requisitos `RF-001`–`RF-016` (`RF01`–`RF12`), `RNF01`–`RNF11`, pruebas `P01`–`P10` + `D01`–`D03` y rúbrica.
+- [x] **SRS** (`docs/SRS/README.md`, capítulos `01`–`06`): requisitos `RF-001`–`RF-016` (`RF01`–`RF12`), `RNF01`–`RNF11`, pruebas `P01`–`P10` + `D01`–`D03` y rúbrica.
+  - [x] **Capítulo `03` modularizado por bloques** (`docs/SRS/03-requisitos-funcionales/`, commit `7d21978`): el monolito `docs/SRS/03-requisitos-funcionales.md` (520 líneas) fue eliminado y reemplazado por un índice `README.md` (matriz `RF01`–`RF12` ↔ `RF-001`–`RF-016`, mapa de pantallas `S01`–`S06` y contratos lógicos de comunicación/QR) más 4 archivos: `B1-base-movil-y-sesion.md` (`RF-001`–`RF-005`), `B2-gestion-eventos-y-padron.md` (`RF-006`–`RF-008`), `B3-catalogo-pagos-y-tickets-qr.md` (`RF-009`–`RF-012`) y `B4-checkin-offline-resiliencia-y-sync.md` (`RF-013`–`RF-016`). Las referencias activas (`AGENTS.md`, los 3 skills de `.agents/skills/`, `docs/SAD/02`–`03` y `docs/SRS/02`, `05`, `06`) ya apuntan a `03-requisitos-funcionales/README.md`; la única mención residual al monolito es histórica en `odd/tasks/srs-documentation.md`.
 - [x] **ADR** (`docs/ADR/README.md`, `000-template.md` y `ADR-001`–`ADR-004`): justificación de Flutter Ruta A, SQLite + Keystore + sync idempotente, FastAPI + PostgreSQL en Docker Compose + builder APK opcional, y QR de 256 bits + pasarela simbólica en centavos (`+8%`).
 - [x] **SAD** (`docs/SAD/README.md` y capítulos `01`–`05`): vistas C4, máquinas de estado y secuencias Mermaid, modelos ER PostgreSQL/SQLite, contratos REST `/api/v1/*`, despliegue Docker Compose + APK, seguridad, observabilidad y resumen ADR.
-- [x] **Configuración agéntica:** `AGENTS.md`, `.opencode/opencode.json`, `.agents/GEMINI.md`, `.agents/.windsurfrules.md`, `.gitignore`, `.atl/skill-registry.md` y 3 skills en `.agents/skills/` (`mobile-offline-architecture`, `mobile-ui-design`, `data-validation`).
+- [x] **Configuración agéntica:** `AGENTS.md`, `.opencode/opencode.json`, `.agents/GEMINI.md`, `.agents/.windsurfrules.md`, `.gitignore` y 3 skills en `.agents/skills/` (`mobile-offline-architecture`, `mobile-ui-design`, `data-validation`). Nota: `.atl/skill-registry.md` existe solo en local (ignorado por `.gitignore`), no está versionado.
 
 ## Pendientes inmediatos (próximos pasos)
 
@@ -37,4 +39,5 @@
 - Todo nuevo ADR debe registrarse simultáneamente en `docs/ADR/README.md` y en `docs/SAD/05-decisiones-arquitectonicas-adr.md`.
 - Antes de redactar `docs/planificacion/01-matriz-raci.md`, confirma con el usuario los integrantes definitivos del equipo para no asumir nombres o roles de proyectos anteriores sin validación.
 - Respeta estrictamente los contratos de `docs/SAD/03-datos-y-contratos.md` (centavos enteros, `HTTP 422` por campo, perfiles de tarjetas de prueba y payload QR `v: 1`).
+- Para requisitos funcionales usa siempre el índice modular `docs/SRS/03-requisitos-funcionales/README.md` y el bloque dueño (`B1`–`B4`); el monolito `docs/SRS/03-requisitos-funcionales.md` ya no existe (eliminado en `7d21978`), no lo recrees ni lo enlaces.
 - Actualiza este archivo al cerrar cada tarea.
