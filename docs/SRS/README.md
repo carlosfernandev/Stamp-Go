@@ -2,7 +2,7 @@
 
 **Reto:** Beyond the Browser — Desarrollo de aplicaciones móviles y multiplataforma con autonomía offline  
 **Plataforma y dominio:** **StampGo** · Generación, gestión y check-in offline de tickets digitales con código QR  
-**Estado tecnológico:** Especificación **agnóstica al stack** (selección de ruta móvil y backend pendiente de formalizar en `ADR` y `SAD`)  
+**Estado tecnológico:** Especificación funcional agnóstica concretada en [ADR](../ADR/README.md) y [SAD](../SAD/README.md) (**Flutter · Ruta A** + **Python / FastAPI** + **PostgreSQL 16** en **Docker Compose**)  
 **Documentos fuente:** [CONTEXTO.md](../../CONTEXTO.md) · [INDICACIONES-RETO](../../INDICACIONES-RETO/parte1.md)
 
 ---
@@ -31,14 +31,14 @@
 
 ---
 
-## Próximos módulos documentales (una vez definido el stack)
+## Módulos documentales complementarios
 
-| Módulo previsto | Propósito en la siguiente etapa |
+| Módulo | Estado y propósito |
 | :--- | :--- |
-| `docs/ADR/` | Formalizar la decisión entre **Ruta A (Flutter)**, **Ruta B (React Native)**, **Ruta C (Capacitor/Ionic)** o **Ruta D (PWA + APK)**, el motor de persistencia local en disco y el stack del backend. |
-| `docs/SAD/` | Vistas C4 concretas, diagramas de secuencia y estado en Mermaid, esquema Entidad-Relación físico (remoto y local), endpoints REST detallados y configuración de despliegue. |
-| `docs/wireframes/` | Wireframes de baja fidelidad y flujo detallado de navegación para las pantallas `S01`–`S06`. |
-| `docs/planificacion/` | Asignación del equipo, matriz RACI por épicas/tickets y matriz de trazabilidad extremo a extremo (`Ticket ↔ RF ↔ RNF ↔ P01..P10 ↔ Rúbrica`). |
+| [docs/ADR/README.md](../ADR/README.md) | **Completado (`ADR-001`–`ADR-004`).** Formaliza **Ruta A (Flutter)** en 4 capas, `sqflite` + `flutter_secure_storage`, **FastAPI + PostgreSQL 16** en Docker Compose (con builder APK opcional) y `qr_token` de 256 bits + comisión `8%` en centavos. |
+| [docs/SAD/README.md](../SAD/README.md) | **Completado (`01`–`05`).** Vistas C4, secuencias y máquinas de estado en Mermaid, modelos ER (PostgreSQL y SQLite), contratos REST `/api/v1/*`, seguridad y despliegue. |
+| `docs/wireframes/` | *Pendiente.* Wireframes de baja fidelidad y flujo detallado de navegación para las pantallas `S01`–`S06`. |
+| `docs/planificacion/` | *Pendiente.* Asignación del equipo, matriz RACI por épicas/tickets y matriz de trazabilidad extremo a extremo (`Ticket ↔ RF ↔ RNF ↔ P01..P10 ↔ Rúbrica`). |
 
 ---
 
@@ -48,7 +48,7 @@
 | :--- | :--- |
 | **Nombre de la aplicación** | **StampGo** |
 | **Compilación obligatoria** | **APK funcional para Android** (autónoma, sin servidor de desarrollo ni Expo Go) |
-| **Rutas móviles permitidas** | Flutter · React Native · Capacitor / Ionic · PWA con APK (*pendiente de elección en ADR*) |
+| **Stack aprobado (`ADR-001`–`ADR-003`)** | **Móvil:** Flutter 3 (Dart 3 · Ruta A) + SQLite (`sqflite`) + Keystore · **Backend:** Python 3.12 (FastAPI) + PostgreSQL 16 en Docker Compose |
 | **Niveles Offline First cubiertos** | Nivel 1 (Interfaz offline) · Nivel 2 (Lectura offline) · Nivel 3 (Check-in QR offline + cola de sincronización idempotente) |
 | **Modelo de pagos en v1.0** | Eventos gratuitos (`$0`) y pagados con **comisión del 8%** pagada por el asistente mediante pasarela simbólica de tarjetas de prueba |
 | **Control de acceso en v1.0** | Único punto de check-in por evento (cuenta creadora con padrón descargado tras cumplirse la fecha de corte) |
