@@ -13,7 +13,7 @@ Carga esta skill al implementar o revisar formularios móviles (`S01`, `S03`, `S
 
 ## Hard Rules
 
-- Aplica **doble validación obligatoria** derivada de una única fuente contractual (`docs/SRS/03-requisitos-funcionales.md` y, cuando exista, `docs/SAD/03-datos-y-contratos.md`):
+- Aplica **doble validación obligatoria** derivada de una única fuente contractual (`docs/SRS/03-requisitos-funcionales/README.md` y bloques `B1`–`B4`, junto con `docs/SAD/03-datos-y-contratos.md`):
   1. **Preventiva en cliente móvil:** normaliza entradas (`trim`), restringe teclados móviles (`email`, `numeric`) y valida rangos antes de enviar.
   2. **Autoritativa en `remote-api`:** revalida el `100%` de campos, tipos, rangos y permisos antes de tocar `remote-db`, devolviendo `HTTP 422` estructurado por campo ante cualquier violación.
 - Representa y calcula todo monto monetario en **centavos enteros (`int >= 0`)**, nunca en coma flotante binaria: `feeAmountCents = round_half_up(basePriceCents * 8 / 100)` y `totalAmountCents = basePriceCents + feeAmountCents` (`RN-16`, `RNF03`).
@@ -47,4 +47,4 @@ Al implementar validaciones gobernadas por esta skill, reporta:
 ## References
 
 - `references/validation-catalog.md` — tipos semánticos, fórmulas exactas en centavos, formato de `qrToken` y esquema `HTTP 422`.
-- `../../../docs/SRS/03-requisitos-funcionales.md` — reglas de negocio `RN-01` a `RN-25` y contratos lógicos (§3.4).
+- `../../../docs/SRS/03-requisitos-funcionales/README.md` — índice de bloques `B1`–`B4` (reglas `RN-01` a `RN-25`) y contratos lógicos (§3.3).

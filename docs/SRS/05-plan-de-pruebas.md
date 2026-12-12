@@ -1,6 +1,6 @@
 # 05. Plan de Pruebas de Supervivencia y Dominio
 
-> **Fuentes:** [INDICACIONES-RETO/parte3.md](../../INDICACIONES-RETO/parte3.md) · [CONTEXTO.md](../../CONTEXTO.md) · **Relacionado:** [03-requisitos-funcionales.md](./03-requisitos-funcionales.md) · [04-requisitos-no-funcionales-y-despliegue.md](./04-requisitos-no-funcionales-y-despliegue.md)
+> **Fuentes:** [INDICACIONES-RETO/parte3.md](../../INDICACIONES-RETO/parte3.md) · [CONTEXTO.md](../../CONTEXTO.md) · **Relacionado:** [03-requisitos-funcionales/README.md](./03-requisitos-funcionales/README.md) · [04-requisitos-no-funcionales-y-despliegue.md](./04-requisitos-no-funcionales-y-despliegue.md)
 
 Todo el protocolo experimental obligatorio del reto (`P01`–`P10`) deberá ejecutarse y evidenciarse sobre la **APK compilada e instalada en un dispositivo Android** interactuando con el servicio backend real (`remote-api`), complementado por tres escenarios críticos propios de las reglas de negocio de **StampGo** (`D01`–`D03`).
 

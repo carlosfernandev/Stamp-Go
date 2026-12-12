@@ -34,7 +34,7 @@ Carga esta skill al diseñar, estructurar, implementar o revisar módulos de la 
 ## Execution Steps
 
 1. Verifica el stack aprobado en `docs/ADR/` y el estado vigente en `.agents/STATE.md`.
-2. Revisa los contratos e invariantes afectados en `docs/SRS/02-arquitectura-y-componentes.md`, `docs/SRS/03-requisitos-funcionales.md` y `references/offline-invariants.md`.
+2. Revisa los contratos e invariantes afectados en `docs/SRS/02-arquitectura-y-componentes.md`, `docs/SRS/03-requisitos-funcionales/README.md` (`B1`–`B4`) y `references/offline-invariants.md`.
 3. Implementa primero el contrato y reglas en `app-domain`, luego la persistencia atómica y coordinación en `offline-repository` (`local-store` / `remote-api`), y finalmente la integración reactiva en `mobile-ui`.
 4. Registra eventos estructurados sanitizados (`RNF10`: sin tokens, contraseñas ni PAN) para lecturas locales, fallos remotos, escaneos QR y lotes de sincronización.
 5. Comprueba que el cambio respeta el protocolo de supervivencia `P01`–`P10` y `D01`–`D03`.
@@ -50,4 +50,4 @@ Al entregar trabajo gobernado por esta skill, reporta:
 
 - `references/offline-invariants.md` — matriz operativa de persistencia, estados de sincronización y compuertas `P01`–`P10`.
 - `../../../docs/SRS/02-arquitectura-y-componentes.md` — arquitectura lógica en 4 capas y matriz de autoridad de datos.
-- `../../../docs/SRS/03-requisitos-funcionales.md` — requisitos `RF-001`–`RF-016` y contratos `Checkins.SyncBatch` / payload QR.
+- `../../../docs/SRS/03-requisitos-funcionales/README.md` — índice de bloques `B1`–`B4` (`RF-001`–`RF-016`) y contratos `Checkins.SyncBatch` / payload QR.

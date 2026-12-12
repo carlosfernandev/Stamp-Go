@@ -17,7 +17,7 @@
 
 ## Documentación lista (`docs/`)
 
-- [x] **SRS** (`docs/SRS/README.md` y capítulos `01`–`06`): requisitos `RF-001`–`RF-016` (`RF01`–`RF12`), `RNF01`–`RNF11`, pruebas `P01`–`P10` + `D01`–`D03` y rúbrica.
+- [x] **SRS** (`docs/SRS/README.md`, capítulos `01`–`06` y bloques `docs/SRS/03-requisitos-funcionales/B1`–`B4`): requisitos `RF-001`–`RF-016` (`RF01`–`RF12`), `RNF01`–`RNF11`, pruebas `P01`–`P10` + `D01`–`D03` y rúbrica.
 - [x] **ADR** (`docs/ADR/README.md`, `000-template.md` y `ADR-001`–`ADR-004`): justificación de Flutter Ruta A, SQLite + Keystore + sync idempotente, FastAPI + PostgreSQL en Docker Compose + builder APK opcional, y QR de 256 bits + pasarela simbólica en centavos (`+8%`).
 - [x] **SAD** (`docs/SAD/README.md` y capítulos `01`–`05`): vistas C4, máquinas de estado y secuencias Mermaid, modelos ER PostgreSQL/SQLite, contratos REST `/api/v1/*`, despliegue Docker Compose + APK, seguridad, observabilidad y resumen ADR.
 - [x] **Configuración agéntica:** `AGENTS.md`, `.opencode/opencode.json`, `.agents/GEMINI.md`, `.agents/.windsurfrules.md`, `.gitignore`, `.atl/skill-registry.md` y 3 skills en `.agents/skills/` (`mobile-offline-architecture`, `mobile-ui-design`, `data-validation`).

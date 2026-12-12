@@ -1,6 +1,6 @@
 # 02. Arquitectura Lógica y Componentes
 
-> **Fuentes:** [CONTEXTO.md](../../CONTEXTO.md) · [INDICACIONES-RETO/parte2.md](../../INDICACIONES-RETO/parte2.md) · **Relacionado:** [03-requisitos-funcionales.md](./03-requisitos-funcionales.md)
+> **Fuentes:** [CONTEXTO.md](../../CONTEXTO.md) · [INDICACIONES-RETO/parte2.md](../../INDICACIONES-RETO/parte2.md) · **Relacionado:** [03-requisitos-funcionales/README.md](./03-requisitos-funcionales/README.md)
 
 Dado que la selección del stack tecnológico permanece abierta para su evaluación en `ADR` y `SAD`, este capítulo establece la **arquitectura lógica de referencia**, los límites de responsabilidad, la propiedad de los datos y las reglas de operación **Offline First** que cualquier tecnología elegida deberá respetar obligatoriamente.
 

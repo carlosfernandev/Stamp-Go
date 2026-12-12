@@ -1,6 +1,6 @@
 # 03. Modelo de Datos y Contratos de Interoperabilidad
 
-> **Referencias:** [SRS/02-arquitectura-y-componentes.md](../SRS/02-arquitectura-y-componentes.md) · [SRS/03-requisitos-funcionales.md](../SRS/03-requisitos-funcionales.md) · [ADR-002](../ADR/ADR-002-persistencia-local-sqlite-keystore-y-sync-idempotente.md) · [ADR-003](../ADR/ADR-003-backend-python-fastapi-postgresql-docker-compose.md) · [ADR-004](../ADR/ADR-004-tokens-qr-alta-entropia-y-pasarela-simbolica-centavos.md)
+> **Referencias:** [SRS/02-arquitectura-y-componentes.md](../SRS/02-arquitectura-y-componentes.md) · [SRS/03-requisitos-funcionales/README.md](../SRS/03-requisitos-funcionales/README.md) · [ADR-002](../ADR/ADR-002-persistencia-local-sqlite-keystore-y-sync-idempotente.md) · [ADR-003](../ADR/ADR-003-backend-python-fastapi-postgresql-docker-compose.md) · [ADR-004](../ADR/ADR-004-tokens-qr-alta-entropia-y-pasarela-simbolica-centavos.md)
 
 ---
 

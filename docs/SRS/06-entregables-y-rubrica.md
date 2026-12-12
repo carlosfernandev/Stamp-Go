@@ -73,11 +73,11 @@ En el aula virtual se cargará exclusivamente un documento PDF sugerido como `Gr
 
 | Criterio oficial de evaluación | Ponderación | Cobertura en este SRS | Pruebas clave |
 | :--- | :---: | :--- | :--- |
-| **Desarrollo móvil, compilación e instalación de la APK** | **20%** | `RF-001`, `RF-002`, `RNF09`, `RNF11` ([03](./03-requisitos-funcionales.md), [04](./04-requisitos-no-funcionales-y-despliegue.md)) | `P01`, `P02` |
-| **Funcionamiento y navegación sin conexión** | **25%** | `RF-004`, `RF-009`, `RF-012`, `RF-013`, `RNF01` ([02 §2.4](./02-arquitectura-y-componentes.md), [03](./03-requisitos-funcionales.md)) | `P03`, `P04`, `P05`, `D01` |
-| **Persistencia local y actualización de información** | **20%** | `RF-008`, `RF-010`, `RF-011`, `RF-016`, `RNF08` ([02 §2.3](./02-arquitectura-y-componentes.md), [03](./03-requisitos-funcionales.md)) | `P05`, `P07`, `P08` |
-| **Arquitectura, autenticación e integración con servicios remotos** | **15%** | `RF-003`, `RF-005`, `RF-006`, `RF-007`, `RF-011`, `RNF03`, `RNF04`, `RNF07` ([02](./02-arquitectura-y-componentes.md), [03 §3.4](./03-requisitos-funcionales.md)) | `P02`, `D02`, `D03` |
-| **Resiliencia, gestión de fallos y recuperación** | **10%** | `RF-014`, `RF-015`, `RF-016`, `RNF02`, `RNF06`, `RNF10` ([03](./03-requisitos-funcionales.md), [04](./04-requisitos-no-funcionales-y-despliegue.md)) | `P06`, `P09`, `P10` |
-| **Experiencia de usuario y organización de la aplicación** | **5%** | Mapa de 6 pantallas `S01`–`S06` (`RF-002`) y `RNF05` ([03 §3.2](./03-requisitos-funcionales.md), [04](./04-requisitos-no-funcionales-y-despliegue.md)) | `P02`, `P05`, `D01` |
+| **Desarrollo móvil, compilación e instalación de la APK** | **20%** | `RF-001`, `RF-002`, `RNF09`, `RNF11` ([03](./03-requisitos-funcionales/README.md), [04](./04-requisitos-no-funcionales-y-despliegue.md)) | `P01`, `P02` |
+| **Funcionamiento y navegación sin conexión** | **25%** | `RF-004`, `RF-009`, `RF-012`, `RF-013`, `RNF01` ([02 §2.4](./02-arquitectura-y-componentes.md), [03](./03-requisitos-funcionales/README.md)) | `P03`, `P04`, `P05`, `D01` |
+| **Persistencia local y actualización de información** | **20%** | `RF-008`, `RF-010`, `RF-011`, `RF-016`, `RNF08` ([02 §2.3](./02-arquitectura-y-componentes.md), [03](./03-requisitos-funcionales/README.md)) | `P05`, `P07`, `P08` |
+| **Arquitectura, autenticación e integración con servicios remotos** | **15%** | `RF-003`, `RF-005`, `RF-006`, `RF-007`, `RF-011`, `RNF03`, `RNF04`, `RNF07` ([02](./02-arquitectura-y-componentes.md), [03 §3.3](./03-requisitos-funcionales/README.md)) | `P02`, `D02`, `D03` |
+| **Resiliencia, gestión de fallos y recuperación** | **10%** | `RF-014`, `RF-015`, `RF-016`, `RNF02`, `RNF06`, `RNF10` ([03](./03-requisitos-funcionales/README.md), [04](./04-requisitos-no-funcionales-y-despliegue.md)) | `P06`, `P09`, `P10` |
+| **Experiencia de usuario y organización de la aplicación** | **5%** | Mapa de 6 pantallas `S01`–`S06` (`RF-002`) y `RNF05` ([03 §3.2](./03-requisitos-funcionales/README.md), [04](./04-requisitos-no-funcionales-y-despliegue.md)) | `P02`, `P05`, `D01` |
 | **Documentación, repositorio y defensa técnica** | **5%** | Estructura referencial, checklist de 14 puntos del `README.md`, guion de 13 puntos y PDF ([04 §4.3](./04-requisitos-no-funcionales-y-despliegue.md), [06 §6.2](./06-entregables-y-rubrica.md)) | Revisión integral de entrega |
 | **TOTAL** | **100%** | | |

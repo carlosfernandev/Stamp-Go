@@ -1,6 +1,6 @@
 # 02. Flujos Offline First, Secuencias y Resiliencia
 
-> **Referencias:** [CONTEXTO.md](../../CONTEXTO.md) · [SRS/03-requisitos-funcionales.md](../SRS/03-requisitos-funcionales.md) · [SRS/05-plan-de-pruebas.md](../SRS/05-plan-de-pruebas.md) · [ADR-002](../ADR/ADR-002-persistencia-local-sqlite-keystore-y-sync-idempotente.md) · [ADR-004](../ADR/ADR-004-tokens-qr-alta-entropia-y-pasarela-simbolica-centavos.md)
+> **Referencias:** [CONTEXTO.md](../../CONTEXTO.md) · [SRS/03-requisitos-funcionales/README.md](../SRS/03-requisitos-funcionales/README.md) · [SRS/05-plan-de-pruebas.md](../SRS/05-plan-de-pruebas.md) · [ADR-002](../ADR/ADR-002-persistencia-local-sqlite-keystore-y-sync-idempotente.md) · [ADR-004](../ADR/ADR-004-tokens-qr-alta-entropia-y-pasarela-simbolica-centavos.md)
 
 ---
 

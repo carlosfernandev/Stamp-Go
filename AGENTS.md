@@ -28,7 +28,7 @@ El proyecto completó su arquitectura base (**SRS + ADR + SAD**):
 | Máquinas de estado, secuencias Offline First, cola `PENDING_SYNC` y resiliencia | `docs/SAD/02-flujos-offline-y-resiliencia.md` + `docs/ADR/ADR-002` |
 | Esquemas PostgreSQL 16 / SQLite, contratos REST `/api/v1/*`, QR y tarjetas de prueba | `docs/SAD/03-datos-y-contratos.md` + `docs/ADR/ADR-004` |
 | Docker Compose, `.env.example`, compilación `stampgo.apk`, seguridad y logs (`RNF10`) | `docs/SAD/04-despliegue-observabilidad-y-seguridad.md` |
-| Requisitos `RF-001`–`RF-016` y pantallas `S01`–`S06` | `docs/SRS/03-requisitos-funcionales.md` |
+| Requisitos `RF-001`–`RF-016` (`B1`–`B4`) y pantallas `S01`–`S06` | `docs/SRS/03-requisitos-funcionales/README.md` (`B1`–`B4`) |
 | Protocolo de supervivencia `P01`–`P10` y pruebas de dominio `D01`–`D03` | `docs/SRS/05-plan-de-pruebas.md` |
 | Entregables (`APK`, `README` de 14 puntos, video de 13 puntos, PDF) y rúbrica | `docs/SRS/06-entregables-y-rubrica.md` |
 | Desarrollo móvil Flutter Offline First, capas, SQLite/Keystore, QR y sync | `.agents/skills/mobile-offline-architecture/SKILL.md` |

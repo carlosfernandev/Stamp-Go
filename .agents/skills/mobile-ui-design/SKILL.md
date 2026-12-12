@@ -47,5 +47,5 @@ Al crear o modificar pantallas/componentes móviles, reporta:
 ## References
 
 - `references/screen-specs.md` — anatomía funcional, tokens semánticos base y matriz de estados por pantalla `S01`–`S06`.
-- `../../../docs/SRS/03-requisitos-funcionales.md` — mapa de pantallas `S01`–`S06` (§3.2) y criterios observables `RF-002`, `RF-011`–`RF-015`.
+- `../../../docs/SRS/03-requisitos-funcionales/README.md` — mapa de pantallas `S01`–`S06` (§3.2) e índice de bloques `B1`–`B4` (`RF-002`, `RF-011`–`RF-015`).
 - `../../../docs/SRS/04-requisitos-no-funcionales-y-despliegue.md` — criterios `RNF05` (usabilidad), `RNF06` (rendimiento UI) y `RNF08` (diferenciación visual de integridad).
