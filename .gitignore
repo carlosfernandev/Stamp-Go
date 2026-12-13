@@ -14,3 +14,7 @@ local.properties
 # OS / Editor metadata
 .DS_Store
 Thumbs.db
+
+# Wireframe reference kits: heavy vector sources stay local only (never committed)
+docs/wireframes/**/*.ai
+docs/wireframes/**/*.eps
