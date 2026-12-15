@@ -14,6 +14,7 @@
 | [01-matriz-raci.md](./01-matriz-raci.md) | Matriz **RACI** por épicas (`EP-01`–`EP-05`, tickets `STG-01`–`STG-20`) para los 3 integrantes del equipo y balance de carga verificable en GitHub/Video. |
 | [02-matriz-trazabilidad.md](./02-matriz-trazabilidad.md) | **Matriz de Trazabilidad (RTM)** con criterios DoD, cobertura inversa `P01`–`P10` / `D01`–`D03` y mapeo contra la rúbrica oficial de evaluación (`100%`). |
 | [03-issues-github.md](./03-issues-github.md) | Catálogo completo de los **20 issues (`STG-01`–`STG-20`)** listos/publicados en GitHub vía `gh` CLI con sus checklists y enlaces. |
+| [04-roadmap-paulo.md](./04-roadmap-paulo.md) | **Roadmap de Paulo** (`owner:Paulo`: #6, #11, #13, #17 + apoyo `R` en #18/#20): grafo de dependencias de las 14 issues restantes, niveles de paralelismo, cadena crítica del equipo, ramas sugeridas, checklists y DoD por ticket. |
 
 ---
 

@@ -42,6 +42,7 @@
 - [ ] **EP-05 · Empaquetado, Pruebas y Entrega (`STG-16` [#16] – `STG-20` [#20]):**
   - `stampgo.apk`, evidencias `P01`–`P10` y `D01`–`D03`, `README.md` (14 puntos), video (5–8 min, 3 voces) y PDF único.
 - [ ] *(Opcional)* `docs/wireframes/WIREFRAMES.md` si se requiere respaldo ASCII adicional al prototipo `docs/prototipo/index.html`.
+- [x] **Roadmap Paulo actualizado (2026-12-15):** recuperado del stash `roadmap-paulo-fuera-de-stg03` como `docs/planificacion/04-roadmap-paulo.md` (fases 0–6 + grafo de las 14 issues restantes con niveles de paralelismo y cadena crítica). Fases 1–2 (`STG-03`/`STG-04`) cerradas; desbloqueo de Fase 0 parcial (#2, #5, #8 ✅; faltan #9/#10 de Angel). Siguiente paso de Paulo: **#6 `STG-06` ya desbloqueado** (Nivel 0, en paralelo a #7/#9/#10); #11 espera #9/#10, #13 espera #6+#11+#12 y #17 espera #16.
 
 ## Notas de continuidad para el siguiente agente
 
