@@ -45,7 +45,20 @@ El proyecto completó su arquitectura base (**SRS + ADR + SAD**):
 
 ## Comandos
 
-> Stack definido en `docs/ADR/` (`Flutter 3` + `Python 3.12 / FastAPI` + `PostgreSQL 16` en `Docker Compose`), pendiente de inicializar los directorios `backend/` y `mobile/`. Al crear cada módulo, registra aquí los comandos exactos verificados (`docker compose`, `pytest`, `alembic`, `flutter test`, `flutter build apk --release` y `--profile build`).
+```bash
+# Levantar PostgreSQL 16 + FastAPI (requiere .env o --env-file .env.example en local)
+docker compose --env-file .env.example up -d --build
+
+# Simular caída y recuperación del backend (P09 / P10)
+docker compose --env-file .env.example stop stampgo-api
+docker compose --env-file .env.example start stampgo-api
+
+# Validar configuración Compose y compilar APK con builder efímero opcional
+docker compose --env-file .env.example config -q
+docker compose --env-file .env.example --profile build run --rm flutter-apk-builder
+```
+
+> Pendiente registrar comandos de `pytest`, `alembic`, `flutter test` y `flutter build apk --release` al implementar `STG-02`–`STG-08`.
 
 ## Al terminar un cambio
 

@@ -6,9 +6,11 @@
 .env.*
 !.env.example
 
-# Android signing keys and local properties
+# Android signing keys, built APKs and local properties
 *.jks
 *.keystore
+*.apk
+dist/
 local.properties
 
 # OS / Editor metadata
