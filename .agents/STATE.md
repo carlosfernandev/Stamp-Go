@@ -23,13 +23,14 @@
 - [x] **ADR** (`docs/ADR/README.md`, `000-template.md` y `ADR-001`–`ADR-004`): justificación de Flutter Ruta A, SQLite + Keystore + sync idempotente, FastAPI + PostgreSQL en Docker Compose + builder APK opcional, y QR de 256 bits + pasarela simbólica en centavos (`+8%`).
 - [x] **SAD** (`docs/SAD/README.md` y capítulos `01`–`05`): vistas C4, máquinas de estado y secuencias Mermaid, modelos ER PostgreSQL/SQLite, contratos REST `/api/v1/*`, despliegue Docker Compose + APK, seguridad, observabilidad y resumen ADR.
 - [x] **Prototipo interactivo** (`docs/prototipo/index.html`, `8a53a00`): pantallas `S01`–`S06`, paleta ciruela/hielo, simulador de conectividad, cálculo `8%`, QR offline y validaciones base.
-- [x] **Planificación** (`docs/planificacion/`): `README.md`, `01-matriz-raci.md` (`EP-01`–`EP-05` para Carlos, Paulo y Angel), `02-matriz-trazabilidad.md` (`STG-01`–`STG-20` ↔ `RF`/`RNF`/`P01`–`P10`/`D01`–`D03`/Rúbrica `100%`) y `03-issues-github.md` (**Issues `#1`–`#20` publicados en GitHub** vía `gh` CLI).
+- [x] **Planificación** (`docs/planificacion/`): `README.md`, `01-matriz-raci.md` (`EP-01`–`EP-05` para Carlos, Paulo y Angel), `02-matriz-trazabilidad.md` (`STG-01`–`STG-20` ↔ `RF`/`RNF`/`P01`–`P10`/`D01`–`D03`/Rúbrica `100%`) y `03-issues-github.md` (**Issues `#1`–`#20` publicados en GitHub** vía `gh` CLI; descripciones reescritas 2026-12-14 en clave QUÉ —sin código, nombres internos ni regex— y resincronizadas con `gh issue edit`, conservando IDs, dependencias, responsables y etiquetas).
 - [x] **Configuración agéntica:** `AGENTS.md`, `.opencode/opencode.json`, `.agents/GEMINI.md`, `.agents/.windsurfrules.md`, `.gitignore` y 3 skills en `.agents/skills/` (`mobile-offline-architecture`, `mobile-ui-design`, `data-validation`). Nota: `.atl/skill-registry.md` existe solo en local (ignorado por `.gitignore`), no está versionado.
 
 ## Pendientes inmediatos (próximos pasos — Issues `#1`–`#20` en `docs/planificacion/03-issues-github.md`)
 
 - [ ] **EP-01 · Infraestructura y Base Backend (`STG-01` [#1] – `STG-03` [#3]):**
-  - `docker-compose.yml` + `.env.example` + `backend/` (FastAPI + SQLAlchemy 2.0 + Alembic + PostgreSQL 16 + `HTTP 422` + `GET /api/v1/health`).
+  - [x] `STG-01` (`#1`): `docker-compose.yml` (`stampgo-db`, `stampgo-api` en `stampgo-net`, perfil opcional `--profile build` `flutter-apk-builder`), `.env.example` sin secretos y scaffolding mínimo (`backend/Dockerfile`, `backend/entrypoint.sh`, `backend/app/main.py` con `/api/v1/health`, `mobile/Dockerfile.builder`).
+  - [ ] `STG-02` (`#2`) – `STG-03` (`#3`): modelos SQLAlchemy 2.0 + migraciones Alembic + núcleo FastAPI (JWT/bcrypt, sobre `HTTP 422` y logs sanitizados `RNF10`).
 - [ ] **EP-02 · API de Negocio (`STG-04` [#4] – `STG-07` [#7]):**
   - Auth JWT/bcrypt, eventos/corte `±24 h`, padrón cerrado, pasarela simbólica `+8%` con `qr_token` de 256 bits, sync idempotente y tests `pytest`.
 - [ ] **EP-03 / EP-04 · Cliente Móvil Flutter (`STG-08` [#8] – `STG-15` [#15]):**
