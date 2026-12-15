@@ -42,6 +42,7 @@ Este documento centraliza la especificación de los **20 issues** correspondient
 ### `STG-01` · Configurar `docker-compose.yml` (`stampgo-net`) y `.env.example`
 - **Épica:** `EP-01` · **Responsable (`A`):** Carlos · **Requisitos:** `RNF03`, `RNF07` · **Pruebas:** `P02`, `P09`, `P10`
 - **Depende de:** Ninguna (inicio paralelo)
+- **Rama sugerida:** `chore/stg-01-docker-compose-env-example` (crear una rama nueva desde `main` al iniciar el ticket; no trabajar sobre `main`).
 - **Leer antes de implementar:** `docs/SAD/04-despliegue-observabilidad-y-seguridad.md §4.1–4.2`, `docs/ADR/ADR-003-backend-python-fastapi-postgresql-docker-compose.md`
 
 ## Qué debe cumplir
@@ -69,6 +70,7 @@ P02 (consumo remoto real), P09 (backend caído con Internet activo: detener la A
 ### `STG-02` · Implementar modelos SQLAlchemy 2.0 y migraciones Alembic
 - **Épica:** `EP-01` · **Responsable (`A`):** Carlos · **Requisitos:** `RF04`, `RNF08` · **Pruebas:** `P02`, `P07`, `D02`
 - **Depende de:** #1
+- **Rama sugerida:** `feat/stg-02-modelos-alembic` (crear una rama nueva desde `main` al iniciar el ticket; no trabajar sobre `main`).
 - **Leer antes de implementar:** `docs/SAD/03-datos-y-contratos.md §3.1`, `docs/ADR/ADR-003-backend-python-fastapi-postgresql-docker-compose.md`
 
 ## Qué debe cumplir
@@ -97,6 +99,7 @@ P02 (los datos reales del consumo remoto persisten), P07 (la sincronización enc
 ### `STG-03` · Configurar núcleo FastAPI (`JWT/bcrypt`, `HTTP 422` y `/health`)
 - **Épica:** `EP-01` · **Responsable (`A`):** Paulo · **Requisitos:** `RNF02`, `RNF03`, `RNF07`, `RNF10` · **Pruebas:** `P02`, `P09`, `P10`
 - **Depende de:** #1, #2
+- **Rama sugerida:** `feat/stg-03-nucleo-fastapi-health-422` (crear una rama nueva desde `main` al iniciar el ticket; no trabajar sobre `main`).
 - **Leer antes de implementar:** `docs/SAD/03-datos-y-contratos.md §3.3`, `docs/SAD/04-despliegue-observabilidad-y-seguridad.md §4.2–4.4`, `.agents/skills/data-validation/SKILL.md`
 
 ## Qué debe cumplir
@@ -125,6 +128,7 @@ P02 (base autenticable del consumo remoto), P09 (la sonda de salud es la que per
 ### `STG-04` · Implementar endpoints `/api/v1/auth/*` y pruebas `pytest`
 - **Épica:** `EP-02` · **Responsable (`A`):** Paulo · **Requisitos:** `RF03`, `RF12`, `RF-003`, `RF-005` · **Pruebas:** `P02`, `D03`
 - **Depende de:** #2, #3
+- **Rama sugerida:** `feat/stg-04-auth-endpoints-pytest` (crear una rama nueva desde `main` al iniciar el ticket; no trabajar sobre `main`).
 - **Leer antes de implementar:** `docs/SRS/03-requisitos-funcionales/B1-base-movil-y-sesion.md (RF-003, RF-005)`, `docs/SAD/03-datos-y-contratos.md §3.3`, `.agents/skills/data-validation/SKILL.md`
 
 ## Qué debe cumplir
@@ -152,6 +156,7 @@ P02 (la autenticación real es la puerta del consumo remoto) y D03 (el cierre qu
 ### `STG-05` · Implementar CRUD de eventos, ajuste de corte `±24 h` y `/roster`
 - **Épica:** `EP-02` · **Responsable (`A`):** Carlos · **Requisitos:** `RF04`, `RF-006`–`RF-009` · **Pruebas:** `P02`, `P08`
 - **Depende de:** #2, #3, #4
+- **Rama sugerida:** `feat/stg-05-eventos-corte-roster` (crear una rama nueva desde `main` al iniciar el ticket; no trabajar sobre `main`).
 - **Leer antes de implementar:** `docs/SRS/03-requisitos-funcionales/B2-gestion-eventos-y-padron.md (RF-006 a RF-008)`, `docs/SAD/03-datos-y-contratos.md §3.3`, `.agents/skills/data-validation/SKILL.md`
 
 ## Qué debe cumplir
@@ -181,6 +186,7 @@ P02 (eventos y padrón reales consumidos por el móvil) y P08 (un ajuste de cort
 ### `STG-06` · Implementar emisión gratuita, pago simulado `+8%` y `qr_token` 256-bit
 - **Épica:** `EP-02` · **Responsable (`A`):** Paulo · **Requisitos:** `RF04`, `RF-010`, `RF-011`, `RNF07` · **Pruebas:** `P02`, `D02`
 - **Depende de:** #2, #3, #4, #5
+- **Rama sugerida:** `feat/stg-06-tickets-pago-simulado-qr` (crear una rama nueva desde `main` al iniciar el ticket; no trabajar sobre `main`).
 - **Leer antes de implementar:** `docs/SRS/03-requisitos-funcionales/B3-catalogo-pagos-y-tickets-qr.md (RF-010, RF-011)`, `docs/SAD/03-datos-y-contratos.md §3.3–3.4`, `docs/ADR/ADR-004-tokens-qr-alta-entropia-y-pasarela-simbolica-centavos.md`, `.agents/skills/data-validation/SKILL.md`
 
 ## Qué debe cumplir
@@ -209,6 +215,7 @@ P02 (adquisición real gratuita y pagada) y D02 (comisión exacta al centavo y r
 ### `STG-07` · Implementar `POST /api/v1/events/{id}/checkins/sync` idempotente
 - **Épica:** `EP-02` · **Responsable (`A`):** Angel · **Requisitos:** `RF09`, `RF-016`, `RNF08` · **Pruebas:** `P07`, `P10`
 - **Depende de:** #2, #3, #4, #5
+- **Rama sugerida:** `feat/stg-07-checkins-sync-idempotente` (crear una rama nueva desde `main` al iniciar el ticket; no trabajar sobre `main`).
 - **Leer antes de implementar:** `docs/SRS/03-requisitos-funcionales/B4-checkin-offline-resiliencia-y-sync.md (RF-016)`, `docs/SAD/02-flujos-offline-y-resiliencia.md §2.1, §2.3 y §2.4`, `docs/ADR/ADR-002-persistencia-local-sqlite-keystore-y-sync-idempotente.md`
 
 ## Qué debe cumplir
@@ -237,6 +244,7 @@ P07 (la cola PENDING_SYNC se vacía al reconectar) y P10 (la recuperación del b
 ### `STG-08` · Inicializar proyecto Flutter 3 en 4 capas (`go_router`, `dio`, tokens)
 - **Épica:** `EP-03` · **Responsable (`A`):** Carlos · **Requisitos:** `RF02`, `RNF04`, `RNF05`, `RNF06` · **Pruebas:** `P01`, `P04`
 - **Depende de:** Ninguna (inicio paralelo)
+- **Rama sugerida:** `feat/stg-08-flutter-4-capas-base` (crear una rama nueva desde `main` al iniciar el ticket; no trabajar sobre `main`).
 - **Leer antes de implementar:** `docs/ADR/ADR-001-ruta-movil-flutter-y-arquitectura-4-capas.md`, `.agents/skills/mobile-offline-architecture/SKILL.md`, `.agents/skills/mobile-ui-design/SKILL.md + references/screen-specs.md`, `docs/prototipo/index.html`
 
 ## Qué debe cumplir
@@ -263,6 +271,7 @@ P01 (la app instalada muestra S01 con todos sus recursos locales) y P04 (arranqu
 ### `STG-09` · Implementar `sqflite` (`stampgo_local.db`) y `flutter_secure_storage`
 - **Épica:** `EP-03` · **Responsable (`A`):** Angel · **Requisitos:** `RF05`, `RF06`, `RF12`, `RNF07`, `RNF08` · **Pruebas:** `P04`, `P05`, `D03`
 - **Depende de:** #8
+- **Rama sugerida:** `feat/stg-09-persistencia-local-keystore` (crear una rama nueva desde `main` al iniciar el ticket; no trabajar sobre `main`).
 - **Leer antes de implementar:** `docs/ADR/ADR-002-persistencia-local-sqlite-keystore-y-sync-idempotente.md`, `docs/SAD/03-datos-y-contratos.md §3.2`, `.agents/skills/mobile-offline-architecture/SKILL.md`
 
 ## Qué debe cumplir
@@ -290,6 +299,7 @@ P04 (arranque en frío offline), P05 (consulta local offline) y D03 (aislamiento
 ### `STG-10` · Implementar `ConnectivityProbe` dual, banner global y `lastSyncedAt`
 - **Épica:** `EP-03` · **Responsable (`A`):** Angel · **Requisitos:** `RF08`, `RF10`, `RF-014`, `RNF02` · **Pruebas:** `P03`, `P09`, `P10`
 - **Depende de:** #8 (y #3 para pruebas)
+- **Rama sugerida:** `feat/stg-10-sonda-conectividad-banner` (crear una rama nueva desde `main` al iniciar el ticket; no trabajar sobre `main`).
 - **Leer antes de implementar:** `docs/SAD/02-flujos-offline-y-resiliencia.md §2.1 y §2.4`, `.agents/skills/mobile-offline-architecture/SKILL.md`, `.agents/skills/mobile-ui-design/SKILL.md`
 
 ## Qué debe cumplir
@@ -317,6 +327,7 @@ P03 (modo avión), P09 (caída del backend con Internet activo) y P10 (recuperac
 ### `STG-11` · Implementar `S01` (Auth/Registro, `RF-015` y arranque en frío offline)
 - **Épica:** `EP-03` · **Responsable (`A`):** Paulo · **Requisitos:** `RF03`, `RF06`, `RF11`, `RF-003`, `RF-004` · **Pruebas:** `P02`, `P04`, `P06`
 - **Depende de:** #4, #8, #9, #10
+- **Rama sugerida:** `feat/stg-11-s01-acceso-sesion` (crear una rama nueva desde `main` al iniciar el ticket; no trabajar sobre `main`).
 - **Leer antes de implementar:** `docs/SRS/03-requisitos-funcionales/B1-base-movil-y-sesion.md (RF-003 a RF-005)`, `docs/SAD/03-datos-y-contratos.md §3.3`, `.agents/skills/data-validation/SKILL.md y .agents/skills/mobile-ui-design/SKILL.md`, `docs/prototipo/index.html (pantalla S01)`
 
 ## Qué debe cumplir
@@ -344,6 +355,7 @@ P02 (autenticación real), P04 (arranque en frío offline con sesión) y P06 (de
 ### `STG-12` · Implementar `S02` (Eventos) y `S03` (Crear/Corte/Padrón)
 - **Épica:** `EP-04` · **Responsable (`A`):** Carlos · **Requisitos:** `RF04`, `RF07`, `RF-006`–`RF-009` · **Pruebas:** `P02`, `P05`, `P08`
 - **Depende de:** #5, #8, #9, #10, #11
+- **Rama sugerida:** `feat/stg-12-s02-s03-eventos-padron` (crear una rama nueva desde `main` al iniciar el ticket; no trabajar sobre `main`).
 - **Leer antes de implementar:** `docs/SRS/03-requisitos-funcionales/B2-gestion-eventos-y-padron.md (RF-006 a RF-008) y B3…/B3-catalogo-pagos-y-tickets-qr.md (RF-009)`, `docs/SAD/03-datos-y-contratos.md §3.3`, `.agents/skills/data-validation/SKILL.md y .agents/skills/mobile-ui-design/SKILL.md`, `docs/prototipo/index.html (pantallas S02 y S03)`
 
 ## Qué debe cumplir
@@ -372,6 +384,7 @@ P02 (consumo remoto real de eventos y padrón), P05 (navegación y consulta offl
 ### `STG-13` · Implementar `S04` (Detalle, cálculo `8%`, tarjeta prueba y bloqueo offline)
 - **Épica:** `EP-04` · **Responsable (`A`):** Paulo · **Requisitos:** `RF04`, `RF11`, `RF-010`, `RF-011`, `RF-015` · **Pruebas:** `P02`, `P06`, `D02`
 - **Depende de:** #6, #8, #9, #10, #11, #12
+- **Rama sugerida:** `feat/stg-13-s04-pago-simulado` (crear una rama nueva desde `main` al iniciar el ticket; no trabajar sobre `main`).
 - **Leer antes de implementar:** `docs/SRS/03-requisitos-funcionales/B3-catalogo-pagos-y-tickets-qr.md (RF-009 a RF-011)`, `docs/ADR/ADR-004-tokens-qr-alta-entropia-y-pasarela-simbolica-centavos.md`, `.agents/skills/data-validation/SKILL.md y .agents/skills/mobile-ui-design/SKILL.md`
 
 ## Qué debe cumplir
@@ -399,6 +412,7 @@ P02 (adquisición real desde S04 con su QR en S05), P06 (degradación sin red) y
 ### `STG-14` · Implementar `S05` (Mis Tickets y Visor QR `qr_flutter` 100% offline)
 - **Épica:** `EP-04` · **Responsable (`A`):** Angel · **Requisitos:** `RF05`, `RF07`, `RF-012`, `RNF01`, `RNF05` · **Pruebas:** `P04`, `P05`
 - **Depende de:** #8, #9, #11, #13
+- **Rama sugerida:** `feat/stg-14-s05-visor-qr-offline` (crear una rama nueva desde `main` al iniciar el ticket; no trabajar sobre `main`).
 - **Leer antes de implementar:** `docs/SRS/03-requisitos-funcionales/B3-catalogo-pagos-y-tickets-qr.md (RF-012)`, `docs/SRS/03-requisitos-funcionales/B1-base-movil-y-sesion.md (RF-004)`, `.agents/skills/mobile-ui-design/SKILL.md`, `docs/prototipo/index.html (pantalla S05)`
 
 ## Qué debe cumplir
@@ -426,6 +440,7 @@ P04 (el QR sobrevive al arranque en frío offline) y P05 (operación local compl
 ### `STG-15` · Implementar `S06` (Escáner `mobile_scanner` offline, `D01` y sync `PENDING_SYNC`)
 - **Épica:** `EP-04` · **Responsable (`A`):** Angel · **Requisitos:** `RF09`, `RF-013`, `RF-016`, `RNF01`, `RNF08` · **Pruebas:** `P03`, `P05`, `P07`, `D01`
 - **Depende de:** #7, #8, #9, #10, #12
+- **Rama sugerida:** `feat/stg-15-s06-escaner-checkin` (crear una rama nueva desde `main` al iniciar el ticket; no trabajar sobre `main`).
 - **Leer antes de implementar:** `docs/SRS/03-requisitos-funcionales/B4-checkin-offline-resiliencia-y-sync.md (RF-013, RF-014, RF-016)`, `docs/SAD/02-flujos-offline-y-resiliencia.md §2.3–2.4`, `.agents/skills/data-validation/SKILL.md (payload QR como entrada no confiable) y .agents/skills/mobile-offline-architecture/SKILL.md`, `docs/prototipo/index.html (pantalla S06)`
 
 ## Qué debe cumplir
@@ -453,6 +468,7 @@ P03 (operación en modo avión), P05 (escaneo offline persistido), P07 (sincroni
 ### `STG-16` · Compilar `stampgo.apk` standalone y validar instalación física (`P01`)
 - **Épica:** `EP-05` · **Responsable (`A`):** Carlos · **Requisitos:** `RF01`, `RNF09`, `RNF11` · **Pruebas:** `P01`, `P04`
 - **Depende de:** #1, #11, #12, #13, #14, #15
+- **Rama sugerida:** `chore/stg-16-apk-standalone-p01` (crear una rama nueva desde `main` al iniciar el ticket; no trabajar sobre `main`).
 - **Leer antes de implementar:** `docs/SAD/04-despliegue-observabilidad-y-seguridad.md §4.1–4.3`, `docs/ADR/ADR-001-ruta-movil-flutter-y-arquitectura-4-capas.md`, `docs/SRS/05-plan-de-pruebas.md (P01, P04)`
 
 ## Qué debe cumplir
@@ -479,6 +495,7 @@ P01 (instalación autónoma) y P04 (primer arranque en frío offline sobre el bi
 ### `STG-17` · Ejecutar y documentar evidencias `P01`–`P06` y `D03`
 - **Épica:** `EP-05` · **Responsable (`A`):** Paulo · **Requisitos:** `RF01`–`RF12`, `RNF01`, `RNF02`, `RNF11` · **Pruebas:** `P01`–`P06`, `D03`
 - **Depende de:** #16 (y #1-#6 levantados)
+- **Rama sugerida:** `test/stg-17-evidencias-p01-p06-d03` (crear una rama nueva desde `main` al iniciar el ticket; no trabajar sobre `main`).
 - **Leer antes de implementar:** `docs/SRS/05-plan-de-pruebas.md §5.1–5.3`, `.agents/skills/mobile-offline-architecture/SKILL.md`
 
 ## Qué debe cumplir
@@ -506,6 +523,7 @@ P01–P06 completas y D03, con su trazabilidad al plan de pruebas §5.3.
 ### `STG-18` · Ejecutar y documentar evidencias `P07`–`P10`, `D01` y `D02`
 - **Épica:** `EP-05` · **Responsable (`A`):** Angel · **Requisitos:** `RF04`, `RF08`–`RF11`, `RNF02`, `RNF08` · **Pruebas:** `P07`–`P10`, `D01`, `D02`
 - **Depende de:** #16 (y #1-#7 levantados)
+- **Rama sugerida:** `test/stg-18-evidencias-p07-p10-d01-d02` (crear una rama nueva desde `main` al iniciar el ticket; no trabajar sobre `main`).
 - **Leer antes de implementar:** `docs/SRS/05-plan-de-pruebas.md §5.1–5.3`, `docs/SAD/04-despliegue-observabilidad-y-seguridad.md §4.5`
 
 ## Qué debe cumplir
@@ -533,6 +551,7 @@ P07–P10 completas, D01 y D02, con su trazabilidad al plan de pruebas §5.3.
 ### `STG-19` · Redactar `README.md` (14 puntos) y publicar Release `v1.0.0` con APK
 - **Épica:** `EP-05` · **Responsable (`A`):** Carlos · **Requisitos:** `RNF09`, `RNF10` · **Pruebas:** `P01`–`P10`
 - **Depende de:** #16, #17, #18
+- **Rama sugerida:** `docs/stg-19-readme-release-v1` (crear una rama nueva desde `main` al iniciar el ticket; no trabajar sobre `main`).
 - **Leer antes de implementar:** `docs/SRS/06-entregables-y-rubrica.md`, `INDICACIONES-RETO/parte4.md`, `docs/SRS/05-plan-de-pruebas.md §5.3`
 
 ## Qué debe cumplir
@@ -558,6 +577,7 @@ P01–P10 quedan alcanzables desde el README como ruta de evaluación (la ejecuc
 ### `STG-20` · Grabar video (5–8 min, 3 voces) y generar PDF único de entrega
 - **Épica:** `EP-05` · **Responsable (`A`):** Carlos (`R`: Paulo, Angel) · **Requisitos:** `RF01`–`RF12`, `RNF01`–`RNF11` · **Pruebas:** `P01`–`P10`, `D01`–`D03`
 - **Depende de:** #16, #17, #18, #19
+- **Rama sugerida:** `docs/stg-20-video-pdf-entrega` (crear una rama nueva desde `main` al iniciar el ticket; no trabajar sobre `main`).
 - **Leer antes de implementar:** `docs/SRS/06-entregables-y-rubrica.md`, `INDICACIONES-RETO/parte4.md`, `INDICACIONES-RETO/parte5.md`, `docs/SRS/05-plan-de-pruebas.md`
 
 ## Qué debe cumplir
