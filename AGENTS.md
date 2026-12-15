@@ -53,12 +53,12 @@ docker compose --env-file .env.example up -d --build
 docker compose --env-file .env.example stop stampgo-api
 docker compose --env-file .env.example start stampgo-api
 
-# Validar configuración Compose y compilar APK con builder efímero opcional
-docker compose --env-file .env.example config -q
-docker compose --env-file .env.example --profile build run --rm flutter-apk-builder
+# Validar migraciones Alembic y suite pytest de backend contra PostgreSQL 16
+docker compose --env-file .env.example exec -T stampgo-api alembic upgrade head
+docker compose --env-file .env.example exec -T stampgo-api pytest -v
 ```
 
-> Pendiente registrar comandos de `pytest`, `alembic`, `flutter test` y `flutter build apk --release` al implementar `STG-02`–`STG-08`.
+> Pendiente registrar comandos de `flutter test` y `flutter build apk --release` al implementar `STG-08`–`STG-16`.
 
 ## Al terminar un cambio
 

@@ -1,17 +1,8 @@
-import os
 from fastapi import FastAPI, HTTPException
-from sqlalchemy import create_engine, text
+from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 
-DATABASE_URL = os.environ.get("DATABASE_URL", "")
-if not DATABASE_URL:
-    raise RuntimeError("DATABASE_URL environment variable is required")
-
-JWT_SECRET_KEY = os.environ.get("JWT_SECRET_KEY", "")
-if not JWT_SECRET_KEY:
-    raise RuntimeError("JWT_SECRET_KEY environment variable is required")
-
-engine = create_engine(DATABASE_URL, pool_pre_ping=True)
+from app.db.session import engine
 
 app = FastAPI(title="StampGo API", version="0.1.0")
 
