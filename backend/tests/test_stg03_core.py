@@ -136,8 +136,15 @@ def test_log_event_never_emits_secrets(caplog):
 
     logger = logging.getLogger("stampgo-api")
     logger.setLevel(logging.INFO)
-    with caplog.at_level(logging.INFO, logger="stampgo-api"):
-        log_event(logger, "SESSION_STARTED", password="plain-secret", userId="u1")
+    previous_propagate = logger.propagate
+    # La app configura este logger con propagate=False; se habilita solo
+    # durante la prueba para que caplog (handler raíz) pueda capturar.
+    logger.propagate = True
+    try:
+        with caplog.at_level(logging.INFO, logger="stampgo-api"):
+            log_event(logger, "SESSION_STARTED", password="plain-secret", userId="u1")
+    finally:
+        logger.propagate = previous_propagate
     assert "plain-secret" not in caplog.text
     assert REDACTED in caplog.text
 
