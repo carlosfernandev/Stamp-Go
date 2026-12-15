@@ -57,6 +57,10 @@ docker compose --env-file .env.example start stampgo-api
 docker compose --env-file .env.example config -q
 docker compose --env-file .env.example --profile build run --rm flutter-apk-builder
 
+# Validar migraciones Alembic y suite pytest de backend contra PostgreSQL 16
+docker compose --env-file .env.example exec -T stampgo-api alembic upgrade head
+docker compose --env-file .env.example exec -T stampgo-api pytest -v
+
 # Analizar y probar cliente móvil Flutter (en host o vía contenedor Flutter)
 cd mobile && flutter analyze && flutter test
 
@@ -65,7 +69,7 @@ mkdir -p dist && docker run --rm --userns=keep-id --security-opt label=disable -
 ./scripts/serve-apk.sh 8080
 ```
 
-> Pendiente registrar comandos de `pytest`, `alembic` y `flutter build apk --release` al cerrar `STG-02`–`STG-16`.
+> Pendiente registrar el comando definitivo de `flutter build apk --release` al cerrar `STG-16`.
 
 ## Al terminar un cambio
 
