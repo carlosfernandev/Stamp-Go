@@ -72,6 +72,7 @@ API_BASE_URL=https://stampgo-api.ejemplo.org
   ```bash
   flutter build apk --release --dart-define=API_BASE_URL=https://stampgo-api.ejemplo.org
   ```
+- **Distribución inalámbrica en pruebas locales (sin USB):** una vez compilada `dist/stampgo.apk`, ejecutar `./scripts/serve-apk.sh` para exponerla temporalmente por HTTP en la red Wi-Fi local y mostrar la URL lista para copiar en el navegador del dispositivo Android.
 
 ---
 

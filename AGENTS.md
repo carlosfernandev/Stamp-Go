@@ -56,9 +56,16 @@ docker compose --env-file .env.example start stampgo-api
 # Validar configuración Compose y compilar APK con builder efímero opcional
 docker compose --env-file .env.example config -q
 docker compose --env-file .env.example --profile build run --rm flutter-apk-builder
+
+# Analizar y probar cliente móvil Flutter (en host o vía contenedor Flutter)
+cd mobile && flutter analyze && flutter test
+
+# Compilar stampgo.apk sin SDK local y servirla por Wi-Fi para descarga directa en Android
+mkdir -p dist && docker run --rm --userns=keep-id --security-opt label=disable -v "$PWD/mobile:/workspace/mobile" -v "$PWD/dist:/workspace/dist" -w /workspace/mobile ghcr.io/cirruslabs/flutter:stable sh -c "flutter pub get && flutter build apk --release --dart-define=API_BASE_URL=http://<TU_IP_LAN>:8000 && cp build/app/outputs/flutter-apk/app-release.apk /workspace/dist/stampgo.apk"
+./scripts/serve-apk.sh 8080
 ```
 
-> Pendiente registrar comandos de `pytest`, `alembic`, `flutter test` y `flutter build apk --release` al implementar `STG-02`–`STG-08`.
+> Pendiente registrar comandos de `pytest`, `alembic` y `flutter build apk --release` al cerrar `STG-02`–`STG-16`.
 
 ## Al terminar un cambio
 

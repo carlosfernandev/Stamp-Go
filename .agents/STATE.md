@@ -34,7 +34,8 @@
 - [ ] **EP-02 · API de Negocio (`STG-04` [#4] – `STG-07` [#7]):**
   - Auth JWT/bcrypt, eventos/corte `±24 h`, padrón cerrado, pasarela simbólica `+8%` con `qr_token` de 256 bits, sync idempotente y tests `pytest`.
 - [ ] **EP-03 / EP-04 · Cliente Móvil Flutter (`STG-08` [#8] – `STG-15` [#15]):**
-  - `mobile/` en 4 capas + `sqflite` + Keystore + `ConnectivityProbe` + pantallas `S01`–`S06` + `flutter test`.
+  - [x] `STG-08` (`#8`): proyecto Flutter 3 inicializado en `mobile/` con arquitectura en 4 capas (`core/`, `shared/`, `features/{auth,events,tickets,checkin}/{domain,data,presentation}`), `go_router` (`S01`–`S06`), `dio` (timeouts `4 s`/`8 s`), `AppConfig` (`--dart-define=API_BASE_URL`), tokens ciruela/hielo (`#2F0C24`, `#592046`, `#BFC6CF`, `#E9EDF2`, `#FFFFFF`), `flutter analyze` limpio y `flutter test` (`5 passed`).
+  - [ ] `STG-09` (`#9`) – `STG-15` (`#15`): `sqflite`, Keystore, `ConnectivityProbe`, pantallas `S01`–`S06` y pruebas.
 - [ ] **EP-05 · Empaquetado, Pruebas y Entrega (`STG-16` [#16] – `STG-20` [#20]):**
   - `stampgo.apk`, evidencias `P01`–`P10` y `D01`–`D03`, `README.md` (14 puntos), video (5–8 min, 3 voces) y PDF único.
 - [ ] *(Opcional)* `docs/wireframes/WIREFRAMES.md` si se requiere respaldo ASCII adicional al prototipo `docs/prototipo/index.html`.

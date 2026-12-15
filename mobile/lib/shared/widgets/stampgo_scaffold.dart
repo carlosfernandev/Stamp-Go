@@ -1,0 +1,80 @@
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../core/config/app_config.dart';
+import '../../core/router/app_routes.dart';
+import '../../core/theme/stampgo_tokens.dart';
+
+/// Shared responsive scaffold for StampGo screens (`S01`–`S06`).
+class StampGoScaffold extends StatelessWidget {
+  const StampGoScaffold({
+    super.key,
+    required this.title,
+    required this.config,
+    required this.body,
+    this.showBackToEvents = true,
+    this.bottomNavigationBar,
+  });
+
+  final String title;
+  final AppConfig config;
+  final Widget body;
+  final bool showBackToEvents;
+  final Widget? bottomNavigationBar;
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = context.tokens;
+
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(
+          title,
+          overflow: TextOverflow.ellipsis,
+        ),
+        actions: [
+          if (showBackToEvents)
+            IconButton(
+              tooltip: 'Ir a Eventos',
+              icon: const Icon(Icons.home_outlined),
+              onPressed: () => context.go(AppRoutes.events),
+            ),
+        ],
+      ),
+      body: SafeArea(
+        child: Column(
+          children: [
+            if (!config.isValid)
+              Container(
+                width: double.infinity,
+                color: tokens.inkPrimary,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: StampGoMetrics.pagePadding,
+                  vertical: 10,
+                ),
+                child: Row(
+                  children: [
+                    Icon(Icons.warning_amber_rounded, color: tokens.inkOnAccent),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        config.configError ?? 'Configuración inválida',
+                        style: TextStyle(color: tokens.inkOnAccent),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            Expanded(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.all(StampGoMetrics.pagePadding),
+                child: body,
+              ),
+            ),
+          ],
+        ),
+      ),
+      bottomNavigationBar: bottomNavigationBar,
+    );
+  }
+}
