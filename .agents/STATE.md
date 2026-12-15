@@ -30,7 +30,8 @@
 
 - [ ] **EP-01 · Infraestructura y Base Backend (`STG-01` [#1] – `STG-03` [#3]):**
   - [x] `STG-01` (`#1`): `docker-compose.yml` (`stampgo-db`, `stampgo-api` en `stampgo-net`, perfil opcional `--profile build` `flutter-apk-builder`), `.env.example` sin secretos y scaffolding mínimo (`backend/Dockerfile`, `backend/entrypoint.sh`, `backend/app/main.py` con `/api/v1/health`, `mobile/Dockerfile.builder`).
-  - [ ] `STG-02` (`#2`) – `STG-03` (`#3`): modelos SQLAlchemy 2.0 + migraciones Alembic + núcleo FastAPI (JWT/bcrypt, sobre `HTTP 422` y logs sanitizados `RNF10`).
+  - [x] `STG-02` (`#2`): modelos SQLAlchemy 2.0 (`users`, `events`, `simulated_payments`, `tickets`, `checkin_sync_ops`), migración inicial Alembic (`0001_initial_schema.py`) con restricciones `CHECK`/`UNIQUE` e invariantes verificadas con `pytest` (`10 passed` contra PostgreSQL 16).
+  - [ ] `STG-03` (`#3`): núcleo FastAPI (JWT/bcrypt, sobre `HTTP 422` y logs sanitizados `RNF10`).
 - [ ] **EP-02 · API de Negocio (`STG-04` [#4] – `STG-07` [#7]):**
   - Auth JWT/bcrypt, eventos/corte `±24 h`, padrón cerrado, pasarela simbólica `+8%` con `qr_token` de 256 bits, sync idempotente y tests `pytest`.
 - [ ] **EP-03 / EP-04 · Cliente Móvil Flutter (`STG-08` [#8] – `STG-15` [#15]):**
