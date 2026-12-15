@@ -1,0 +1,1974 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StampGo · Prototipo Móvil Offline First (S01–S06)</title>
+  <style>
+    :root {
+      /* Paleta pura autorizada (HEX.txt) */
+      --plum-dark: #2F0C24;
+      --plum: #592046;
+      --ice-gray: #BFC6CF;
+      --ice: #E9EDF2;
+      --white: #FFFFFF;
+
+      /* Tokens semánticos obligatorios */
+      --surface-bg: var(--ice);
+      --surface-card: var(--white);
+      --surface-elevated: var(--white);
+      --surface-qr-safe: var(--white);
+      --surface-muted: var(--ice-gray);
+      --ink-primary: var(--plum-dark);
+      --ink-secondary: var(--plum);
+      --accent: var(--plum);
+      --accent-strong: var(--plum-dark);
+      --ink-on-accent: var(--white);
+      --border-control: #592046;
+      --border-subtle: rgba(47, 12, 36, 0.16);
+
+      /* Tokens de estado (WCAG AA >= 4.5:1 con ícono + etiqueta) */
+      --status-ok-bg: #E6F6EC;
+      --status-ok-fg: #135D30;
+      --status-ok-border: #1E7A41;
+
+      --status-warn-bg: #FEF4E4;
+      --status-warn-fg: #7D4400;
+      --status-warn-border: #9E5800;
+
+      --status-err-bg: #FCEAEA;
+      --status-err-fg: #8E1B1B;
+      --status-err-border: #B32626;
+
+      /* Tipografía del sistema */
+      --font-display: Georgia, "Times New Roman", Times, serif;
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      /* Escala espacial y táctil */
+      --tap-min: 48px;
+      --gap-actions: 8px;
+      --radius-card: 16px;
+      --radius-ctrl: 12px;
+      --shadow-card: 0 4px 14px rgba(47, 12, 36, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: var(--accent-strong);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    a:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Layout de escritorio: simulador externo + teléfono Android */
+    .stage {
+      min-height: 100vh;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 28px;
+      padding: 24px 18px 40px;
+    }
+
+    .sim-panel {
+      width: 340px;
+      max-width: 100%;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(191, 198, 207, 0.35);
+      border-radius: 18px;
+      padding: 18px;
+      color: var(--white);
+    }
+
+    .sim-panel h1 {
+      margin: 0 0 6px;
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      color: var(--white);
+    }
+
+    .sim-subtitle {
+      margin: 0 0 16px;
+      font-size: 0.85rem;
+      color: var(--ice-gray);
+    }
+
+    .sim-group {
+      margin-bottom: 16px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(191, 198, 207, 0.25);
+    }
+
+    .sim-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ice-gray);
+      margin-bottom: 8px;
+    }
+
+    .sim-btn-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .sim-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .sim-btn {
+      min-height: 40px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(191, 198, 207, 0.5);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--white);
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.15s ease;
+    }
+
+    .sim-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .sim-btn[aria-pressed="true"] {
+      background: var(--white);
+      color: var(--plum-dark);
+      border-color: var(--white);
+    }
+
+    .sim-btn.compact {
+      flex: 1 1 calc(33% - 8px);
+      text-align: center;
+      padding: 6px 8px;
+    }
+
+    .sim-note {
+      margin: 8px 0 0;
+      font-size: 0.78rem;
+      color: var(--ice-gray);
+    }
+
+    /* Mockup del teléfono Android (~390x844, contenido 360dp) */
+    .phone-frame {
+      width: 390px;
+      max-width: 100%;
+      height: 844px;
+      background: #14050F;
+      border-radius: 38px;
+      padding: 15px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 0 0 2px rgba(191, 198, 207, 0.25);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .phone-screen {
+      flex: 1;
+      width: 100%;
+      background: var(--surface-bg);
+      color: var(--ink-primary);
+      border-radius: 26px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    /* Tema oscuro opcional dentro del teléfono para verificar S05 QR */
+    .phone-screen.phone-dark {
+      --surface-bg: #1B0915;
+      --surface-card: #2A0F21;
+      --ink-primary: #FFFFFF;
+      --ink-secondary: #E9EDF2;
+      --border-subtle: rgba(191, 198, 207, 0.28);
+      --border-control: #BFC6CF;
+    }
+
+    .status-bar {
+      height: 28px;
+      background: var(--accent-strong);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .app-header {
+      background: var(--accent-strong);
+      color: var(--white);
+      padding: 10px 15px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .app-header-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--white);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .icon-btn {
+      min-width: var(--tap-min);
+      min-height: var(--tap-min);
+      border-radius: 12px;
+      border: 1px solid rgba(191, 198, 207, 0.4);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--white);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .icon-btn-light {
+      min-width: var(--tap-min);
+      min-height: var(--tap-min);
+      border-radius: 12px;
+      border: 1px solid var(--border-control);
+      background: var(--surface-card);
+      color: var(--ink-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .net-banner {
+      padding: 8px 15px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+      border-bottom: 1px solid transparent;
+    }
+
+    .net-banner.online {
+      background: var(--status-ok-bg);
+      color: var(--status-ok-fg);
+      border-color: var(--status-ok-border);
+    }
+
+    .net-banner.offline {
+      background: var(--status-warn-bg);
+      color: var(--status-warn-fg);
+      border-color: var(--status-warn-border);
+    }
+
+    .net-banner.remote-down {
+      background: var(--status-err-bg);
+      color: var(--status-err-fg);
+      border-color: var(--status-err-border);
+    }
+
+    .screen-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 15px 20px;
+    }
+
+    .screen-body.with-keyboard {
+      padding-bottom: 240px;
+    }
+
+    .sync-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 0.76rem;
+      color: var(--ink-secondary);
+    }
+
+    .btn {
+      min-height: var(--tap-min);
+      padding: 10px 16px;
+      border-radius: var(--radius-ctrl);
+      border: 2px solid transparent;
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: opacity 0.15s ease, transform 0.08s ease;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+
+    .btn:disabled {
+      opacity: 0.52;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--ink-on-accent);
+      width: 100%;
+    }
+
+    .btn-secondary {
+      background: var(--surface-card);
+      color: var(--ink-primary);
+      border-color: var(--border-control);
+      width: 100%;
+    }
+
+    .btn-inline {
+      min-height: var(--tap-min);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      width: auto;
+    }
+
+    .btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--gap-actions);
+      margin-top: 12px;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: var(--gap-actions);
+      margin-top: 10px;
+    }
+
+    .card {
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-card);
+      padding: 14px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 12px;
+    }
+
+    .card h2, .card h3 {
+      margin: 0 0 6px;
+      font-family: var(--font-display);
+      color: var(--ink-primary);
+    }
+
+    .card h2 {
+      font-size: 1.15rem;
+    }
+
+    .card h3 {
+      font-size: 1rem;
+    }
+
+    .muted-meta {
+      font-size: 0.82rem;
+      color: var(--ink-secondary);
+      margin: 0;
+    }
+
+    /* Formularios y validación inline */
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin-bottom: 5px;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      min-height: var(--tap-min);
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-control);
+      background: var(--surface-card);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+    }
+
+    .field input[aria-invalid="true"] {
+      border-color: var(--status-err-border);
+      background: var(--status-err-bg);
+      color: var(--status-err-fg);
+    }
+
+    .field input:disabled {
+      background: var(--surface-bg);
+      color: var(--ink-secondary);
+      border-style: dashed;
+      opacity: 0.72;
+      cursor: not-allowed;
+    }
+
+    .field input.input-underline-md {
+      border: none;
+      border-bottom: 2px solid var(--border-control);
+      border-radius: 0;
+      background: transparent;
+      padding: 8px 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .field input.input-underline-md:disabled {
+      background: transparent;
+      border-bottom-style: dashed;
+    }
+
+    .checkbox-row {
+      min-height: var(--tap-min);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 10px;
+      margin-bottom: 10px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-subtle);
+      background: var(--surface-bg);
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      min-height: 22px;
+      margin: 0;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .field-error {
+      margin: 5px 0 0;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--status-err-fg);
+    }
+
+    .date-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .date-input-wrap input[type="datetime-local"] {
+      padding-right: 52px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .date-input-wrap input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+      opacity: 0;
+      position: absolute;
+      right: 0;
+      width: 48px;
+      height: 48px;
+      cursor: pointer;
+    }
+
+    .date-picker-btn {
+      position: absolute;
+      right: 2px;
+      width: 44px;
+      height: 44px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--ink-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      pointer-events: auto;
+    }
+
+    /* Chips y alertas */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+
+    .badge-ok {
+      background: var(--status-ok-bg);
+      color: var(--status-ok-fg);
+      border-color: var(--status-ok-border);
+    }
+
+    .badge-warn {
+      background: var(--status-warn-bg);
+      color: var(--status-warn-fg);
+      border-color: var(--status-warn-border);
+    }
+
+    .badge-err {
+      background: var(--status-err-bg);
+      color: var(--status-err-fg);
+      border-color: var(--status-err-border);
+    }
+
+    .badge-brand {
+      background: var(--accent);
+      color: var(--white);
+    }
+
+    .alert {
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border: 1.5px solid;
+      margin-bottom: 12px;
+    }
+
+    .alert-warn {
+      background: var(--status-warn-bg);
+      color: var(--status-warn-fg);
+      border-color: var(--status-warn-border);
+    }
+
+    .alert-err {
+      background: var(--status-err-bg);
+      color: var(--status-err-fg);
+      border-color: var(--status-err-border);
+    }
+
+    .alert-ok {
+      background: var(--status-ok-bg);
+      color: var(--status-ok-fg);
+      border-color: var(--status-ok-border);
+    }
+
+    /* Tabs y buscador */
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .tab-btn {
+      min-height: var(--tap-min);
+      border-radius: 12px;
+      border: 1.5px solid var(--border-control);
+      background: var(--surface-card);
+      color: var(--ink-primary);
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--accent);
+      color: var(--white);
+      border-color: var(--accent);
+    }
+
+    /* S01 Hero */
+    .auth-hero {
+      background: var(--accent-strong);
+      color: var(--white);
+      border-radius: 18px;
+      padding: 18px 16px;
+      margin-bottom: 14px;
+    }
+
+    .auth-hero h2 {
+      margin: 0 0 4px;
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      color: var(--white);
+    }
+
+    .auth-hero p {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--ice-gray);
+    }
+
+    /* S04 Tarjeta simbólica y desglose 8% */
+    .test-card-preview {
+      background: var(--accent-strong);
+      color: var(--white);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      border: 1px solid rgba(191, 198, 207, 0.3);
+    }
+
+    .test-card-preview .card-brand-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ice-gray);
+    }
+
+    .test-card-preview .card-num {
+      margin: 10px 0 8px;
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      letter-spacing: 0.08em;
+    }
+
+    .fee-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 12px;
+      font-size: 0.88rem;
+    }
+
+    .fee-table td {
+      padding: 6px 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .fee-table td:last-child {
+      text-align: right;
+      font-weight: 700;
+    }
+
+    .fee-table tr.total-row td {
+      border-bottom: none;
+      padding-top: 10px;
+      font-size: 1rem;
+      color: var(--ink-primary);
+    }
+
+    /* S05 Lienzo QR seguro (siempre blanco, quiet zone >= 4 módulos) */
+    .qr-safe-canvas {
+      background: #FFFFFF;
+      color: #2F0C24;
+      border-radius: 16px;
+      padding: 20px;
+      margin: 12px auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      border: 2px solid var(--plum-dark);
+      max-width: 260px;
+    }
+
+    .qr-svg {
+      width: 176px;
+      height: 176px;
+      display: block;
+      background: #FFFFFF;
+    }
+
+    .qr-backup-code {
+      margin-top: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #2F0C24;
+    }
+
+    /* S06 Escáner */
+    .camera-box {
+      background: var(--plum-dark);
+      color: var(--white);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 12px;
+      text-align: center;
+      border: 1px solid rgba(191, 198, 207, 0.35);
+    }
+
+    .camera-reticle {
+      width: 150px;
+      height: 150px;
+      margin: 8px auto 10px;
+      border: 3px dashed var(--ice-gray);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      color: var(--ice-gray);
+      padding: 10px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .kpi-card {
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .kpi-value {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--ink-primary);
+    }
+
+    /* Skeleton de carga */
+    .skeleton-box {
+      height: 82px;
+      border-radius: var(--radius-card);
+      background: linear-gradient(90deg, rgba(191,198,207,0.4) 25%, rgba(233,237,242,0.85) 50%, rgba(191,198,207,0.4) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.2s infinite;
+      margin-bottom: 10px;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 8px 12px 10px;
+      background: var(--surface-card);
+      border-top: 1.5px solid var(--border-subtle);
+      flex-shrink: 0;
+    }
+
+    .nav-btn {
+      min-height: var(--tap-min);
+      border-radius: 12px;
+      border: 1.5px solid transparent;
+      background: transparent;
+      color: var(--ink-primary);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .nav-btn[aria-current="page"] {
+      background: var(--accent);
+      color: var(--white);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <main class="stage">
+    <!-- Panel externo del simulador (no forma parte de la app móvil) -->
+    <aside class="sim-panel" aria-label="Simulador de entorno y conectividad">
+      <h1>Simulador StampGo</h1>
+      <p class="sim-subtitle">Control externo para evidenciar P01–P10 y D01–D03 sobre pantallas S01–S06.</p>
+
+      <div class="sim-group">
+        <span class="sim-label">Conectividad del sistema</span>
+        <div class="sim-btn-grid" role="group" aria-label="Estado de conectividad">
+          <button type="button" class="sim-btn" data-net="ONLINE" aria-pressed="true">● En línea (ONLINE)</button>
+          <button type="button" class="sim-btn" data-net="OFFLINE_NO_NETWORK" aria-pressed="false">◐ Sin conexión (Modo avión · P03)</button>
+          <button type="button" class="sim-btn" data-net="REMOTE_UNAVAILABLE" aria-pressed="false">▲ Servidor no disponible (P09)</button>
+        </div>
+      </div>
+
+      <div class="sim-group">
+        <span class="sim-label">Estado visual de pantallas con datos</span>
+        <div class="sim-btn-row" role="group" aria-label="Estado visual de datos">
+          <button type="button" class="sim-btn compact" data-view-mode="ready" aria-pressed="true">Datos</button>
+          <button type="button" class="sim-btn compact" data-view-mode="loading" aria-pressed="false">Cargando</button>
+          <button type="button" class="sim-btn compact" data-view-mode="empty" aria-pressed="false">Vacío</button>
+          <button type="button" class="sim-btn compact" data-view-mode="error" aria-pressed="false">Degradado</button>
+        </div>
+      </div>
+
+      <div class="sim-group">
+        <span class="sim-label">Saltar a pantalla</span>
+        <div class="sim-btn-row">
+          <button type="button" class="sim-btn compact" data-jump="S01">S01 Auth</button>
+          <button type="button" class="sim-btn compact" data-jump="S02">S02 Eventos</button>
+          <button type="button" class="sim-btn compact" data-jump="S03">S03 Admin</button>
+          <button type="button" class="sim-btn compact" data-jump="S04">S04 Pago 8%</button>
+          <button type="button" class="sim-btn compact" data-jump="S05">S05 QR</button>
+          <button type="button" class="sim-btn compact" data-jump="S06">S06 Escáner</button>
+        </div>
+      </div>
+
+      <div class="sim-group">
+        <span class="sim-label">Pruebas de entorno</span>
+        <div class="sim-btn-grid">
+          <button type="button" class="sim-btn" id="toggleDarkPhoneBtn" aria-pressed="false">Tema oscuro del teléfono (probar QR S05)</button>
+          <button type="button" class="sim-btn" id="toggleKeyboardBtn" aria-pressed="false">Simular teclado virtual abierto</button>
+          <button type="button" class="sim-btn" id="resetDemoBtn">Restablecer datos semilla</button>
+        </div>
+        <p class="sim-note" id="simHint">Estado actual: En línea. Todas las operaciones remotas y locales habilitadas.</p>
+      </div>
+    </aside>
+
+    <!-- Mockup del dispositivo Android -->
+    <section class="phone-frame" aria-label="Prototipo móvil Android StampGo">
+      <div class="phone-screen" id="phoneScreen">
+        <div class="status-bar tabular">
+          <span>19:45</span>
+          <span id="osSignalLabel">Wi-Fi · LTE</span>
+        </div>
+
+        <header class="app-header">
+          <div class="app-header-left">
+            <button type="button" class="icon-btn hidden" id="backBtn" aria-label="Volver a la pantalla anterior">←</button>
+            <h2 class="brand-title" id="headerTitle">StampGo</h2>
+          </div>
+          <button type="button" class="icon-btn hidden" id="logoutBtn" aria-label="Cerrar sesión de usuario">Salir</button>
+        </header>
+
+        <div class="net-banner online" id="netBanner" role="status" aria-live="polite">
+          <span id="netBannerText">✓ En línea — Sincronizado con servidor</span>
+          <span class="badge badge-brand tabular hidden" id="pendingChip">0 pendientes</span>
+        </div>
+
+        <div class="screen-body" id="screenBody"></div>
+
+        <nav class="bottom-nav hidden" id="bottomNav" aria-label="Navegación principal">
+          <button type="button" class="nav-btn" data-nav="S02" aria-current="page">Eventos</button>
+          <button type="button" class="nav-btn" data-nav="S05">Mis Tickets</button>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      function calcFeeCents(baseCents) {
+        return Math.floor((baseCents * 8 + 50) / 100);
+      }
+
+      function formatMoney(cents) {
+        if (cents === 0) return "Gratis";
+        return "$" + (cents / 100).toFixed(2);
+      }
+
+      function nowIsoShort() {
+        var d = new Date();
+        var pad = function (n) { return String(n).padStart(2, "0"); };
+        return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + " " +
+          pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds());
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      /* Generador determinista de matriz QR SVG (21x21 módulos con quiet zone >= 4) */
+      function buildQrSvg(seedText) {
+        var size = 21;
+        var quiet = 4;
+        var total = size + quiet * 2;
+        var grid = [];
+        for (var r = 0; r < size; r++) {
+          grid[r] = new Array(size).fill(false);
+        }
+
+        function drawFinder(ox, oy) {
+          for (var dy = 0; dy < 7; dy++) {
+            for (var dx = 0; dx < 7; dx++) {
+              var border = dy === 0 || dy === 6 || dx === 0 || dx === 6;
+              var center = dy >= 2 && dy <= 4 && dx >= 2 && dx <= 4;
+              grid[oy + dy][ox + dx] = border || center;
+            }
+          }
+        }
+
+        drawFinder(0, 0);
+        drawFinder(size - 7, 0);
+        drawFinder(0, size - 7);
+
+        for (var i = 8; i < size - 8; i++) {
+          grid[6][i] = i % 2 === 0;
+          grid[i][6] = i % 2 === 0;
+        }
+
+        var hash = 2166136261;
+        for (var c = 0; c < seedText.length; c++) {
+          hash ^= seedText.charCodeAt(c);
+          hash = Math.imul(hash, 16777619);
+        }
+
+        for (var y = 0; y < size; y++) {
+          for (var x = 0; x < size; x++) {
+            var inFinder = (x < 8 && y < 8) || (x >= size - 8 && y < 8) || (x < 8 && y >= size - 8);
+            var inTiming = x === 6 || y === 6;
+            if (!inFinder && !inTiming) {
+              hash ^= (x * 31 + y * 17);
+              hash = Math.imul(hash, 16777619);
+              grid[y][x] = ((hash >>> 0) % 10) < 5;
+            }
+          }
+        }
+
+        var rects = "";
+        for (var ry = 0; ry < size; ry++) {
+          for (var rx = 0; rx < size; rx++) {
+            if (grid[ry][rx]) {
+              rects += '<rect x="' + (rx + quiet) + '" y="' + (ry + quiet) + '" width="1" height="1" fill="#2F0C24"/>';
+            }
+          }
+        }
+        return '<svg class="qr-svg" viewBox="0 0 ' + total + ' ' + total + '" role="img" aria-label="Código QR del ticket">' +
+          '<rect width="' + total + '" height="' + total + '" fill="#FFFFFF"/>' + rects + '</svg>';
+      }
+
+      function createInitialState() {
+        return {
+          connectivity: "ONLINE",
+          viewMode: "ready",
+          phoneDark: false,
+          keyboardOpen: false,
+          screen: "S01",
+          history: [],
+          user: null,
+          authMode: "login",
+          authErrors: {},
+          authDraft: { name: "", email: "camila.vega@correo.ec", password: "••••••••" },
+          activeTab: "explore",
+          searchQuery: "",
+          lastSyncedAt: "2026-12-14 19:30:00",
+          selectedEventId: "evt-1",
+          selectedTicketId: "tkt-101",
+          adminMode: "manage",
+          adminMessage: null,
+          cutoffDeltaHours: 0,
+          testCardProfile: "4111111111111111",
+          paymentFeedback: null,
+          scannerVerdict: null,
+          events: [
+            {
+              id: "evt-1",
+              creatorId: "usr-otro",
+              title: "Festival Indie Terraza Sur",
+              location: "Terraza La Floresta, Quito",
+              startsAt: "2026-12-20 20:00",
+              cutoffAt: "2026-12-19 20:00",
+              modality: "PAID",
+              basePriceCents: 2500,
+              capacity: 80,
+              issuedCount: 42,
+              status: "OPEN",
+              rosterDownloadedAt: null
+            },
+            {
+              id: "evt-2",
+              creatorId: "usr-demo",
+              title: "Concurso de Disfraces Retro",
+              location: "Galpón Cultural Norte",
+              startsAt: "2026-12-15 21:00",
+              cutoffAt: "2026-12-14 18:00",
+              modality: "PAID",
+              basePriceCents: 1000,
+              capacity: 50,
+              issuedCount: 18,
+              status: "CUTOFF_CLOSED",
+              rosterDownloadedAt: "2026-12-14 18:12:00"
+            },
+            {
+              id: "evt-3",
+              creatorId: "usr-otro",
+              title: "Noche de Juegos de Mesa",
+              location: "Centro Comunitario Sur",
+              startsAt: "2026-12-22 17:00",
+              cutoffAt: "2026-12-21 17:00",
+              modality: "FREE",
+              basePriceCents: 0,
+              capacity: 40,
+              issuedCount: 14,
+              status: "OPEN",
+              rosterDownloadedAt: null
+            }
+          ],
+          tickets: [
+            {
+              id: "tkt-101",
+              eventId: "evt-2",
+              eventTitle: "Concurso de Disfraces Retro",
+              location: "Galpón Cultural Norte",
+              startsAt: "2026-12-15 21:00",
+              shortCode: "STG-7A114E",
+              qrToken: "x9K2mP7vQ4nL8rT1wZ5cB3fH6jN0sD4gV8yA2eU6iO0",
+              status: "ISSUED",
+              totalPaidCents: 1080,
+              synced: true
+            }
+          ],
+          rosterByEvent: {
+            "evt-2": [
+              { id: "r-1", attendeeName: "Mateo Paredes", shortCode: "STG-4B901C", status: "ISSUED", checkedInAt: null, syncStatus: "SYNCED" },
+              { id: "r-2", attendeeName: "Lucía Andrade", shortCode: "STG-7A114E", status: "USED", checkedInAt: "2026-12-14 19:14:03", syncStatus: "SYNCED" },
+              { id: "r-3", attendeeName: "Diego Morales", shortCode: "STG-9C332F", status: "ISSUED", checkedInAt: null, syncStatus: "SYNCED" },
+              { id: "r-4", attendeeName: "Sofía Benítez", shortCode: "STG-2E881A", status: "ISSUED", checkedInAt: null, syncStatus: "SYNCED" }
+            ]
+          }
+        };
+      }
+
+      var state = createInitialState();
+
+      function pendingSyncCount() {
+        var total = 0;
+        Object.keys(state.rosterByEvent).forEach(function (evtId) {
+          state.rosterByEvent[evtId].forEach(function (entry) {
+            if (entry.syncStatus === "PENDING_SYNC") total++;
+          });
+        });
+        return total;
+      }
+
+      function navigateTo(screen, pushHistory) {
+        if (pushHistory !== false && state.screen !== screen) {
+          state.history.push(state.screen);
+        }
+        state.screen = screen;
+        render();
+      }
+
+      function goBack() {
+        var prev = state.history.pop();
+        state.screen = prev || (state.user ? "S02" : "S01");
+        render();
+      }
+
+      function validateField(name, value) {
+        var v = String(value || "").trim();
+        if (name === "name" && state.authMode === "register") {
+          if (v.length < 2) return "Ingresa al menos 2 caracteres para el nombre.";
+        }
+        if (name === "email") {
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return "Ingresa un correo electrónico válido.";
+        }
+        if (name === "password") {
+          if (v.length < 8) return "La contraseña debe tener al menos 8 caracteres.";
+        }
+        return "";
+      }
+
+      function renderHeaderAndChrome() {
+        var screenEl = document.getElementById("phoneScreen");
+        screenEl.classList.toggle("phone-dark", state.phoneDark);
+
+        var signalEl = document.getElementById("osSignalLabel");
+        signalEl.textContent = state.connectivity === "OFFLINE_NO_NETWORK" ? "Modo avión" : "Wi-Fi · LTE";
+
+        var titles = {
+          S01: "StampGo",
+          S02: "Eventos",
+          S03: state.adminMode === "create" ? "Crear evento" : "Administrar evento",
+          S04: "Detalle y entrada",
+          S05: "Mis Tickets",
+          S06: "Escáner Check-in"
+        };
+        document.getElementById("headerTitle").textContent = titles[state.screen] || "StampGo";
+
+        var backBtn = document.getElementById("backBtn");
+        var showBack = state.screen !== "S01" && state.screen !== "S02";
+        backBtn.classList.toggle("hidden", !showBack);
+
+        var logoutBtn = document.getElementById("logoutBtn");
+        logoutBtn.classList.toggle("hidden", !state.user || state.screen === "S01");
+
+        var bottomNav = document.getElementById("bottomNav");
+        var showNav = Boolean(state.user) && (state.screen === "S02" || state.screen === "S05");
+        bottomNav.classList.toggle("hidden", !showNav);
+        bottomNav.querySelectorAll(".nav-btn").forEach(function (b) {
+          b.setAttribute("aria-current", b.dataset.nav === state.screen ? "page" : "false");
+        });
+
+        var banner = document.getElementById("netBanner");
+        var bannerText = document.getElementById("netBannerText");
+        banner.className = "net-banner";
+        if (state.connectivity === "ONLINE") {
+          banner.classList.add("online");
+          bannerText.textContent = "✓ En línea — Conectado al servidor";
+        } else if (state.connectivity === "OFFLINE_NO_NETWORK") {
+          banner.classList.add("offline");
+          bannerText.textContent = "◐ Sin conexión a Internet — Modo local activo";
+        } else {
+          banner.classList.add("remote-down");
+          bannerText.textContent = "▲ Servidor no disponible — Modo local activo";
+        }
+
+        var pending = pendingSyncCount();
+        var pendingChip = document.getElementById("pendingChip");
+        pendingChip.textContent = pending + " pendiente" + (pending === 1 ? "" : "s");
+        pendingChip.classList.toggle("hidden", pending === 0);
+
+        var body = document.getElementById("screenBody");
+        body.classList.toggle("with-keyboard", state.keyboardOpen);
+      }
+
+      function renderDataStateWrapper(innerHtml) {
+        if (state.viewMode === "loading") {
+          return '<div class="alert alert-warn">⏳ Cargando información desde el almacenamiento local y servidor…</div>' +
+            '<div class="skeleton-box"></div><div class="skeleton-box"></div><div class="skeleton-box"></div>';
+        }
+        if (state.viewMode === "error") {
+          return '<div class="alert alert-err">▲ Degradación controlada (RNF02): no se pudo completar la última actualización remota. Se conservan los datos locales previos.</div>' + innerHtml;
+        }
+        return innerHtml;
+      }
+
+      function renderS01() {
+        var isOffline = state.connectivity !== "ONLINE";
+        var isReg = state.authMode === "register";
+        var html = '<div class="auth-hero">' +
+          '<h2>StampGo</h2>' +
+          '<p>Tickets digitales con código QR y check-in en puerta sin conexión a Internet.</p>' +
+          '</div>';
+
+        if (isOffline) {
+          html += '<div class="alert alert-warn" role="alert">' +
+            '⚠ Degradación controlada (RF-015): el inicio de sesión o registro inicial requiere conexión confirmada con el servidor.' +
+            '</div>';
+        }
+
+        html += '<div class="card">' +
+          '<div class="tabs" role="tablist">' +
+          '<button type="button" class="tab-btn" id="tabLogin" aria-selected="' + (!isReg) + '">Iniciar sesión</button>' +
+          '<button type="button" class="tab-btn" id="tabRegister" aria-selected="' + isReg + '">Crear cuenta</button>' +
+          '</div>';
+
+        if (isReg) {
+          var nameErr = state.authErrors.name || "";
+          html += '<div class="field">' +
+            '<label for="authName">Nombre completo</label>' +
+            '<input id="authName" type="text" value="' + escapeHtml(state.authDraft.name) + '" placeholder="Ej. Camila Vega" aria-invalid="' + Boolean(nameErr) + '" />' +
+            (nameErr ? '<p class="field-error">' + escapeHtml(nameErr) + '</p>' : '') +
+            '</div>';
+        }
+
+        var emailErr = state.authErrors.email || "";
+        var passErr = state.authErrors.password || "";
+        html += '<div class="field">' +
+          '<label for="authEmail">Correo electrónico</label>' +
+          '<input id="authEmail" type="email" value="' + escapeHtml(state.authDraft.email) + '" placeholder="usuario@correo.ec" aria-invalid="' + Boolean(emailErr) + '" />' +
+          (emailErr ? '<p class="field-error">' + escapeHtml(emailErr) + '</p>' : '') +
+          '</div>' +
+          '<div class="field">' +
+          '<label for="authPassword">Contraseña (mín. 8 caracteres)</label>' +
+          '<input id="authPassword" type="password" value="' + escapeHtml(state.authDraft.password) + '" aria-invalid="' + Boolean(passErr) + '" />' +
+          (passErr ? '<p class="field-error">' + escapeHtml(passErr) + '</p>' : '') +
+          '</div>' +
+          '<div class="btn-stack">' +
+          '<button type="button" class="btn btn-primary" id="submitAuthBtn" ' + (isOffline ? 'disabled' : '') + '>' +
+          (isReg ? 'Registrar cuenta' : 'Ingresar con servidor') +
+          '</button>' +
+          '<button type="button" class="btn btn-secondary" id="restoreSessionBtn">' +
+          'Restaurar sesión local guardada (P04)' +
+          '</button>' +
+          '</div></div>';
+        return html;
+      }
+
+      function renderS02() {
+        var syncStrip = '<div class="sync-strip tabular">' +
+          '<span>Última actualización: <strong>' + escapeHtml(state.lastSyncedAt) + '</strong></span>' +
+          '<button type="button" class="btn btn-secondary btn-inline" id="refreshBtn" ' +
+          (state.connectivity !== "ONLINE" ? 'title="Requiere conectividad con el servidor"' : '') + '>↻ Refrescar</button>' +
+          '</div>';
+
+        var topControls = '<div class="tabs" role="tablist">' +
+          '<button type="button" class="tab-btn" data-evt-tab="explore" aria-selected="' + (state.activeTab === "explore") + '">Explorar</button>' +
+          '<button type="button" class="tab-btn" data-evt-tab="mine" aria-selected="' + (state.activeTab === "mine") + '">Organizados por mí</button>' +
+          '</div>' +
+          '<div class="field">' +
+          '<label for="searchEventsInput">Buscar evento o ciudad</label>' +
+          '<input id="searchEventsInput" type="search" value="' + escapeHtml(state.searchQuery) + '" placeholder="Ej. Terraza, Quito, Disfraces..." />' +
+          '</div>';
+
+        if (state.viewMode === "empty") {
+          return renderDataStateWrapper(syncStrip + topControls +
+            '<div class="card"><h3>Sin eventos disponibles</h3><p class="muted-meta">No hay eventos guardados localmente para esta vista.</p>' +
+            '<div class="btn-stack"><button type="button" class="btn btn-primary" id="goCreateEventBtn">+ Crear evento</button></div></div>');
+        }
+
+        var q = state.searchQuery.trim().toLowerCase();
+        var filtered = state.events.filter(function (ev) {
+          if (state.activeTab === "mine" && ev.creatorId !== "usr-demo") return false;
+          if (!q) return true;
+          return ev.title.toLowerCase().includes(q) || ev.location.toLowerCase().includes(q);
+        });
+
+        var cards = "";
+        filtered.forEach(function (ev) {
+          var badge = ev.status === "OPEN"
+            ? '<span class="badge badge-ok">● OPEN</span>'
+            : '<span class="badge badge-warn">■ CUTOFF_CLOSED</span>';
+          var priceText = ev.modality === "FREE" ? "Gratis" : formatMoney(ev.basePriceCents) + " (+8%)";
+          var isOwner = ev.creatorId === "usr-demo";
+          cards += '<article class="card">' +
+            '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;">' +
+            '<h3>' + escapeHtml(ev.title) + '</h3>' + badge + '</div>' +
+            '<p class="muted-meta">' + escapeHtml(ev.location) + ' · <span class="tabular">' + escapeHtml(ev.startsAt) + '</span></p>' +
+            '<p class="muted-meta tabular" style="margin-top:6px;">Entrada: <strong>' + priceText + '</strong> · Cupos: ' + ev.issuedCount + '/' + ev.capacity + '</p>' +
+            '<div class="btn-row">' +
+            '<button type="button" class="btn btn-primary" data-open-detail="' + ev.id + '">Ver detalle</button>' +
+            (isOwner ? '<button type="button" class="btn btn-secondary" data-open-admin="' + ev.id + '">Administrar</button>' : '') +
+            '</div></article>';
+        });
+
+        if (!cards) {
+          cards = '<div class="card"><p class="muted-meta">No se encontraron eventos para "' + escapeHtml(state.searchQuery) + '".</p></div>';
+        }
+
+        var createBtn = '<div class="btn-stack"><button type="button" class="btn btn-primary" id="goCreateEventBtn">+ Crear nuevo evento</button></div>';
+        return renderDataStateWrapper(syncStrip + topControls + cards + createBtn);
+      }
+
+      function renderS03() {
+        var isOffline = state.connectivity !== "ONLINE";
+        var msgHtml = state.adminMessage
+          ? '<div class="alert ' + state.adminMessage.cls + '">' + escapeHtml(state.adminMessage.text) + '</div>'
+          : '';
+
+        if (state.adminMode === "create") {
+          return msgHtml +
+            (isOffline ? '<div class="alert alert-warn">⚠ Modo offline: publicar un evento nuevo requiere confirmación del servidor (RF-015).</div>' : '') +
+            '<div class="card"><h2>Nuevo evento</h2>' +
+            '<div class="field"><label for="newTitle">Nombre del evento</label><input id="newTitle" type="text" value="Concierto Acústico Centro" /></div>' +
+            '<div class="field"><label for="newLocation">Lugar</label><input id="newLocation" type="text" value="Patio San Marcos, Quito" /></div>' +
+            '<div class="field"><label for="newStarts">Fecha y hora del evento</label>' +
+            '<div class="date-input-wrap">' +
+            '<input id="newStarts" type="datetime-local" value="2026-12-28T20:00" />' +
+            '<button type="button" class="date-picker-btn" data-open-picker="newStarts" aria-label="Abrir calendario para fecha del evento">' +
+            '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>' +
+            '</button></div></div>' +
+            '<div class="field"><label for="newCutoff">Fecha de corte (±24 h ajustable luego)</label>' +
+            '<div class="date-input-wrap">' +
+            '<input id="newCutoff" type="datetime-local" value="2026-12-27T20:00" />' +
+            '<button type="button" class="date-picker-btn" data-open-picker="newCutoff" aria-label="Abrir calendario para fecha de corte">' +
+            '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>' +
+            '</button></div></div>' +
+            '<label class="checkbox-row" for="newIsFree">' +
+            '<input id="newIsFree" type="checkbox" />' +
+            '<span>Evento gratuito</span>' +
+            '</label>' +
+            '<div class="field"><label for="newPrice">Precio base en USD</label>' +
+            '<input id="newPrice" class="input-underline-md" type="number" min="1" step="1" value="15" />' +
+            '<div class="muted-meta tabular" id="newPriceHint" style="margin-top:5px;">' +
+            '<div>Se cobrará una comisión del 8%</div>' +
+            '<div><strong>Total: $16.20</strong></div>' +
+            '</div></div>' +
+            '<div class="field"><label for="newCapacity">Cupo máximo</label><input id="newCapacity" type="number" min="1" value="60" /></div>' +
+            '<div class="btn-stack">' +
+            '<button type="button" class="btn btn-primary" id="saveNewEventBtn" ' + (isOffline ? 'disabled' : '') + '>Guardar evento en servidor</button>' +
+            '</div></div>';
+        }
+
+        var ev = state.events.find(function (e) { return e.id === state.selectedEventId; }) || state.events[1];
+        var roster = state.rosterByEvent[ev.id] || [];
+        var rosterStatus = ev.rosterDownloadedAt
+          ? '<span class="badge badge-ok tabular">✓ Padrón descargado: ' + escapeHtml(ev.rosterDownloadedAt) + '</span>'
+          : '<span class="badge badge-warn">○ Padrón no descargado aún</span>';
+
+        return msgHtml +
+          '<div class="card">' +
+          '<h2>' + escapeHtml(ev.title) + '</h2>' +
+          '<p class="muted-meta tabular">Inscritos confirmados: <strong>' + ev.issuedCount + ' / ' + ev.capacity + '</strong></p>' +
+          '<p class="muted-meta tabular" style="margin-top:4px;">Corte actual: <strong>' + escapeHtml(ev.cutoffAt) + '</strong></p>' +
+          '<div style="margin-top:8px;">' + rosterStatus + '</div>' +
+          '</div>' +
+          '<div class="card">' +
+          '<h3>Ajustar fecha de corte (±24 h máximo)</h3>' +
+          '<p class="muted-meta">Desplazamiento actual respecto al corte original: <strong class="tabular">' +
+          (state.cutoffDeltaHours >= 0 ? "+" : "") + state.cutoffDeltaHours + ' h</strong></p>' +
+          '<div class="btn-row">' +
+          '<button type="button" class="btn btn-secondary" id="cutoffMinusBtn" ' + (isOffline ? 'disabled' : '') + '>-6 h</button>' +
+          '<button type="button" class="btn btn-secondary" id="cutoffPlusBtn" ' + (isOffline ? 'disabled' : '') + '>+6 h</button>' +
+          '</div>' +
+          '<div class="btn-stack">' +
+          '<button type="button" class="btn btn-primary" id="downloadRosterBtn" ' + (isOffline ? 'disabled' : '') + '>Descargar padrón cerrado (' + roster.length + ')</button>' +
+          '<button type="button" class="btn btn-secondary" id="openScannerBtn" ' + (!ev.rosterDownloadedAt ? 'disabled' : '') + '>Abrir escáner Check-in (S06 · Offline)</button>' +
+          '</div></div>';
+      }
+
+      function renderS04() {
+        var ev = state.events.find(function (e) { return e.id === state.selectedEventId; }) || state.events[0];
+        var isOffline = state.connectivity !== "ONLINE";
+        var isClosed = ev.status === "CUTOFF_CLOSED";
+        var baseCents = ev.basePriceCents;
+        var feeCents = ev.modality === "PAID" ? calcFeeCents(baseCents) : 0;
+        var totalCents = baseCents + feeCents;
+
+        var badge = isClosed
+          ? '<span class="badge badge-warn">■ CUTOFF_CLOSED</span>'
+          : '<span class="badge badge-ok">● OPEN</span>';
+
+        var feedbackHtml = state.paymentFeedback
+          ? '<div class="alert ' + state.paymentFeedback.cls + '">' + escapeHtml(state.paymentFeedback.text) + '</div>'
+          : '';
+
+        var html = feedbackHtml +
+          '<div class="card">' +
+          '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;">' +
+          '<h2>' + escapeHtml(ev.title) + '</h2>' + badge + '</div>' +
+          '<p class="muted-meta">' + escapeHtml(ev.location) + '</p>' +
+          '<p class="muted-meta tabular">Inicio: ' + escapeHtml(ev.startsAt) + ' · Corte: ' + escapeHtml(ev.cutoffAt) + '</p>' +
+          '</div>';
+
+        if (isOffline) {
+          html += '<div class="alert alert-warn">⚠ Degradación controlada (RF-015): estás en modo local. No se pueden emitir ni pagar tickets sin confirmación del servidor.</div>';
+        }
+        if (isClosed) {
+          html += '<div class="alert alert-err">La fecha de corte ya se cumplió. El registro de nuevas entradas está cerrado.</div>';
+        }
+
+        if (ev.modality === "FREE") {
+          html += '<div class="card"><h3>Entrada gratuita</h3>' +
+            '<p class="muted-meta">No requiere pago ni comisión. El ticket con QR queda guardado en tu teléfono.</p>' +
+            '<div class="btn-stack"><button type="button" class="btn btn-primary" id="issueFreeBtn" ' +
+            ((isOffline || isClosed) ? 'disabled' : '') + '>Obtener ticket gratuito</button></div></div>';
+          return html;
+        }
+
+        var profileBrand = state.testCardProfile.startsWith("5") ? "MASTERCARD PRUEBA" : "VISA PRUEBA";
+        var masked = state.testCardProfile.replace(/(.{4})/g, "$1 ").trim();
+
+        html += '<div class="alert alert-warn" role="note">🛡 Entorno de pago simulado — No ingresar tarjetas reales.</div>' +
+          '<div class="test-card-preview">' +
+          '<div class="card-brand-label">' + profileBrand + ' · SIMULACIÓN</div>' +
+          '<div class="card-num tabular">' + escapeHtml(masked) + '</div>' +
+          '<div style="display:flex;justify-content:space-between;font-size:0.78rem;color:#BFC6CF;"><span>TITULAR DE PRUEBA</span><span class="tabular">12/28</span></div>' +
+          '</div>' +
+          '<div class="card">' +
+          '<h3>Resumen económico (centavos enteros)</h3>' +
+          '<table class="fee-table tabular"><tbody>' +
+          '<tr><td>Precio base del ticket</td><td>' + formatMoney(baseCents) + '</td></tr>' +
+          '<tr><td>Comisión de servicio (8%)</td><td>' + formatMoney(feeCents) + '</td></tr>' +
+          '<tr class="total-row"><td>Total simulado</td><td>' + formatMoney(totalCents) + '</td></tr>' +
+          '</tbody></table>' +
+          '<div class="field">' +
+          '<label for="testCardSelect">Perfil de tarjeta de prueba</label>' +
+          '<select id="testCardSelect">' +
+          '<option value="4111111111111111" ' + (state.testCardProfile === "4111111111111111" ? "selected" : "") + '>4111 •••• 1111 — Aprobación Visa prueba</option>' +
+          '<option value="5555555555554444" ' + (state.testCardProfile === "5555555555554444" ? "selected" : "") + '>5555 •••• 4444 — Aprobación Mastercard prueba</option>' +
+          '<option value="4000000000000002" ' + (state.testCardProfile === "4000000000000002" ? "selected" : "") + '>4000 •••• 0002 — Rechazo (fondos insuficientes)</option>' +
+          '<option value="4000000000000069" ' + (state.testCardProfile === "4000000000000069" ? "selected" : "") + '>4000 •••• 0069 — Rechazo (tarjeta vencida)</option>' +
+          '</select></div>' +
+          '<div class="btn-stack"><button type="button" class="btn btn-primary" id="simulatePayBtn" ' +
+          ((isOffline || isClosed) ? 'disabled' : '') + '>Simular pago y emitir QR (' + formatMoney(totalCents) + ')</button></div>' +
+          '</div>';
+        return html;
+      }
+
+      function renderS05() {
+        var syncStrip = '<div class="sync-strip tabular">' +
+          '<span>Última actualización: <strong>' + escapeHtml(state.lastSyncedAt) + '</strong></span>' +
+          '<span class="badge badge-ok">100% Offline</span>' +
+          '</div>';
+
+        if (state.viewMode === "empty" || state.tickets.length === 0) {
+          return renderDataStateWrapper(syncStrip +
+            '<div class="card"><h3>Aún no tienes tickets guardados</h3><p class="muted-meta">Adquiere una entrada en Eventos para visualizar aquí tu código QR offline.</p></div>');
+        }
+
+        var activeTicket = state.tickets.find(function (t) { return t.id === state.selectedTicketId; }) || state.tickets[0];
+        var qrSvg = buildQrSvg(activeTicket.eventId + ":" + activeTicket.id + ":" + activeTicket.qrToken);
+        var tBadge = activeTicket.status === "ISSUED"
+          ? '<span class="badge badge-ok">● ISSUED · Válido para ingreso</span>'
+          : '<span class="badge badge-warn">■ USED · Ya utilizado</span>';
+
+        var listHtml = '<div class="card"><h3>Mis entradas persistidas (' + state.tickets.length + ')</h3>';
+        state.tickets.forEach(function (t) {
+          var selected = t.id === activeTicket.id;
+          listHtml += '<button type="button" class="btn ' + (selected ? 'btn-primary' : 'btn-secondary') + '" style="margin-top:8px;" data-select-ticket="' + t.id + '">' +
+            escapeHtml(t.eventTitle) + ' · ' + escapeHtml(t.shortCode) + '</button>';
+        });
+        listHtml += '</div>';
+
+        var detailHtml = '<div class="card">' +
+          '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;">' +
+          '<h2>' + escapeHtml(activeTicket.eventTitle) + '</h2>' + tBadge + '</div>' +
+          '<p class="muted-meta">' + escapeHtml(activeTicket.location) + ' · <span class="tabular">' + escapeHtml(activeTicket.startsAt) + '</span></p>' +
+          '<p class="muted-meta tabular" style="margin-top:4px;">Origen: Confirmado por servidor · Pago: ' + formatMoney(activeTicket.totalPaidCents) + '</p>' +
+          '<div class="qr-safe-canvas">' +
+          qrSvg +
+          '<div class="qr-backup-code tabular">' + escapeHtml(activeTicket.shortCode) + '</div>' +
+          '</div>' +
+          '<p class="muted-meta" style="text-align:center;">Lienzo claro de alto contraste con zona silenciosa ≥ 4 módulos.</p>' +
+          '</div>';
+
+        return renderDataStateWrapper(syncStrip + detailHtml + listHtml);
+      }
+
+      function renderS06() {
+        var evId = "evt-2";
+        var roster = state.rosterByEvent[evId] || [];
+        var usedCount = roster.filter(function (r) { return r.status === "USED"; }).length;
+        var pending = pendingSyncCount();
+        var canSync = state.connectivity === "ONLINE" && pending > 0;
+
+        var kpis = '<div class="kpi-grid tabular">' +
+          '<div class="kpi-card"><div class="muted-meta">Ingresados</div><div class="kpi-value">' + usedCount + ' / ' + roster.length + '</div></div>' +
+          '<div class="kpi-card"><div class="muted-meta">Pendientes sync</div><div class="kpi-value">' + pending + '</div></div>' +
+          '</div>';
+
+        var camera = '<div class="camera-box">' +
+          '<div style="font-size:0.82rem;font-weight:700;">Cámara QR Offline · Concurso de Disfraces Retro</div>' +
+          '<div class="camera-reticle">Apunta el código QR dentro del marco guía</div>' +
+          '<div style="font-size:0.76rem;color:#BFC6CF;">Operación 100% local contra padrón descargado</div>' +
+          '</div>';
+
+        var verdictHtml = "";
+        if (state.scannerVerdict) {
+          verdictHtml = '<div class="alert ' + state.scannerVerdict.cls + '" role="status">' +
+            '<div style="font-size:0.95rem;margin-bottom:4px;">' + escapeHtml(state.scannerVerdict.title) + '</div>' +
+            '<div>' + escapeHtml(state.scannerVerdict.detail) + '</div>' +
+            '</div>';
+        }
+
+        var simActions = '<div class="card">' +
+          '<h3>Simular lecturas de cámara en puerta</h3>' +
+          '<div class="btn-stack">' +
+          '<button type="button" class="btn btn-primary" id="scanValidBtn">Simular QR válido (ISSUED → USED)</button>' +
+          '<button type="button" class="btn btn-secondary" id="scanDuplicateBtn">Simular QR ya utilizado (D01)</button>' +
+          '<button type="button" class="btn btn-secondary" id="scanInvalidBtn">Simular QR inválido / de otro evento</button>' +
+          '<button type="button" class="btn btn-primary" id="syncNowBtn" ' + (canSync ? '' : 'disabled') + '>' +
+          (state.connectivity === "ONLINE"
+            ? ('Sincronizar ahora (' + pending + ' pendiente' + (pending === 1 ? '' : 's') + ')')
+            : 'Sincronizar ahora (requiere red)') +
+          '</button>' +
+          '</div></div>';
+
+        return kpis + camera + verdictHtml + simActions;
+      }
+
+      function bindScreenEvents() {
+        var backBtn = document.getElementById("backBtn");
+        backBtn.onclick = goBack;
+
+        var logoutBtn = document.getElementById("logoutBtn");
+        logoutBtn.onclick = function () {
+          var pending = pendingSyncCount();
+          if (pending > 0 && !window.confirm("Hay " + pending + " check-in(s) sin sincronizar en este teléfono. ¿Cerrar sesión y limpiar datos locales igualmente?")) {
+            return;
+          }
+          state.user = null;
+          state.tickets = [];
+          state.history = [];
+          state.scannerVerdict = null;
+          navigateTo("S01", false);
+        };
+
+        document.querySelectorAll("[data-nav]").forEach(function (btn) {
+          btn.onclick = function () { navigateTo(btn.dataset.nav); };
+        });
+
+        if (state.screen === "S01") {
+          var tabLogin = document.getElementById("tabLogin");
+          var tabReg = document.getElementById("tabRegister");
+          tabLogin.onclick = function () { state.authMode = "login"; state.authErrors = {}; render(); };
+          tabReg.onclick = function () { state.authMode = "register"; state.authErrors = {}; render(); };
+
+          var bindInput = function (id, key) {
+            var el = document.getElementById(id);
+            if (!el) return;
+            el.oninput = function () { state.authDraft[key] = el.value; };
+            el.onblur = function () {
+              state.authErrors[key] = validateField(key, el.value);
+              render();
+            };
+          };
+          bindInput("authName", "name");
+          bindInput("authEmail", "email");
+          bindInput("authPassword", "password");
+
+          document.getElementById("submitAuthBtn").onclick = function () {
+            if (state.connectivity !== "ONLINE") return;
+            var errs = {
+              name: validateField("name", state.authDraft.name),
+              email: validateField("email", state.authDraft.email),
+              password: validateField("password", state.authDraft.password)
+            };
+            state.authErrors = errs;
+            if (errs.name || errs.email || errs.password) {
+              render();
+              return;
+            }
+            state.user = { id: "usr-demo", email: state.authDraft.email, name: state.authDraft.name || "Camila Vega" };
+            state.lastSyncedAt = nowIsoShort();
+            navigateTo("S02", false);
+          };
+
+          document.getElementById("restoreSessionBtn").onclick = function () {
+            state.user = { id: "usr-demo", email: "camila.vega@correo.ec", name: "Camila Vega" };
+            navigateTo("S02", false);
+          };
+        }
+
+        if (state.screen === "S02") {
+          var refreshBtn = document.getElementById("refreshBtn");
+          if (refreshBtn) {
+            refreshBtn.onclick = function () {
+              if (state.connectivity !== "ONLINE") {
+                state.viewMode = "error";
+                render();
+                return;
+              }
+              state.viewMode = "ready";
+              state.lastSyncedAt = nowIsoShort();
+              render();
+            };
+          }
+          document.querySelectorAll("[data-evt-tab]").forEach(function (b) {
+            b.onclick = function () { state.activeTab = b.dataset.evtTab; render(); };
+          });
+          var searchEl = document.getElementById("searchEventsInput");
+          if (searchEl) {
+            searchEl.oninput = function () {
+              state.searchQuery = searchEl.value;
+              render();
+              var next = document.getElementById("searchEventsInput");
+              if (next) { next.focus(); next.setSelectionRange(next.value.length, next.value.length); }
+            };
+          }
+          document.querySelectorAll("[data-open-detail]").forEach(function (b) {
+            b.onclick = function () {
+              state.selectedEventId = b.dataset.openDetail;
+              state.paymentFeedback = null;
+              navigateTo("S04");
+            };
+          });
+          document.querySelectorAll("[data-open-admin]").forEach(function (b) {
+            b.onclick = function () {
+              state.selectedEventId = b.dataset.openAdmin;
+              state.adminMode = "manage";
+              state.adminMessage = null;
+              navigateTo("S03");
+            };
+          });
+          var goCreate = document.getElementById("goCreateEventBtn");
+          if (goCreate) {
+            goCreate.onclick = function () {
+              state.adminMode = "create";
+              state.adminMessage = null;
+              navigateTo("S03");
+            };
+          }
+        }
+
+        if (state.screen === "S03") {
+          document.querySelectorAll("[data-open-picker]").forEach(function (btn) {
+            btn.onclick = function () {
+              var targetInput = document.getElementById(btn.dataset.openPicker);
+              if (!targetInput) return;
+              if (typeof targetInput.showPicker === "function") {
+                targetInput.showPicker();
+              } else {
+                targetInput.focus();
+              }
+            };
+          });
+          var isFreeChk = document.getElementById("newIsFree");
+          var priceInput = document.getElementById("newPrice");
+          var priceHint = document.getElementById("newPriceHint");
+          if (isFreeChk && priceInput && priceHint) {
+            var syncPriceField = function () {
+              if (isFreeChk.checked) {
+                priceInput.value = "0";
+                priceInput.min = "0";
+                priceInput.disabled = true;
+                priceHint.classList.add("hidden");
+              } else {
+                priceInput.disabled = false;
+                priceInput.min = "1";
+                if (parseInt(priceInput.value || "0", 10) <= 0) priceInput.value = "15";
+                var baseCents = Math.max(100, parseInt(priceInput.value || "1", 10) * 100);
+                var fee = calcFeeCents(baseCents);
+                priceHint.classList.remove("hidden");
+                priceHint.innerHTML = '<div>Se cobrará una comisión del 8%</div><div><strong>Total: ' + formatMoney(baseCents + fee) + '</strong></div>';
+              }
+            };
+            isFreeChk.onchange = syncPriceField;
+            priceInput.oninput = syncPriceField;
+          }
+          var saveBtn = document.getElementById("saveNewEventBtn");
+          if (saveBtn) {
+            saveBtn.onclick = function () {
+              if (state.connectivity !== "ONLINE") return;
+              var title = document.getElementById("newTitle").value.trim() || "Evento StampGo";
+              var location = document.getElementById("newLocation").value.trim() || "Quito";
+              var startsAt = (document.getElementById("newStarts").value.trim() || "2026-12-28T20:00").replace("T", " ");
+              var cutoffAt = (document.getElementById("newCutoff").value.trim() || "2026-12-27T20:00").replace("T", " ");
+              var isFree = Boolean(document.getElementById("newIsFree") && document.getElementById("newIsFree").checked);
+              var priceDollars = isFree ? 0 : Math.max(1, parseInt(document.getElementById("newPrice").value || "1", 10));
+              var capacity = Math.max(1, parseInt(document.getElementById("newCapacity").value || "20", 10));
+              var id = "evt-" + (state.events.length + 1);
+              state.events.unshift({
+                id: id,
+                creatorId: "usr-demo",
+                title: title,
+                location: location,
+                startsAt: startsAt,
+                cutoffAt: cutoffAt,
+                modality: priceDollars === 0 ? "FREE" : "PAID",
+                basePriceCents: priceDollars * 100,
+                capacity: capacity,
+                issuedCount: 0,
+                status: "OPEN",
+                rosterDownloadedAt: null
+              });
+              state.selectedEventId = id;
+              state.adminMode = "manage";
+              state.adminMessage = { cls: "alert-ok", text: "✓ Evento guardado en el servidor y cacheado localmente." };
+              render();
+            };
+          }
+
+          var minusBtn = document.getElementById("cutoffMinusBtn");
+          var plusBtn = document.getElementById("cutoffPlusBtn");
+          if (minusBtn && plusBtn) {
+            var adjustCutoff = function (delta) {
+              if (state.connectivity !== "ONLINE") return;
+              var next = state.cutoffDeltaHours + delta;
+              if (Math.abs(next) > 24) {
+                state.adminMessage = { cls: "alert-err", text: "HTTP 422: la fecha de corte solo puede moverse dentro de ±24 h respecto al original." };
+                render();
+                return;
+              }
+              state.cutoffDeltaHours = next;
+              state.adminMessage = { cls: "alert-ok", text: "✓ Fecha de corte actualizada (" + (next >= 0 ? "+" : "") + next + " h)." };
+              render();
+            };
+            minusBtn.onclick = function () { adjustCutoff(-6); };
+            plusBtn.onclick = function () { adjustCutoff(6); };
+          }
+
+          var dlBtn = document.getElementById("downloadRosterBtn");
+          if (dlBtn) {
+            dlBtn.onclick = function () {
+              if (state.connectivity !== "ONLINE") return;
+              var ev = state.events.find(function (e) { return e.id === state.selectedEventId; });
+              if (!ev) return;
+              ev.rosterDownloadedAt = nowIsoShort();
+              if (!state.rosterByEvent[ev.id]) {
+                state.rosterByEvent[ev.id] = [
+                  { id: "r-new-1", attendeeName: "Asistente Prueba", shortCode: "STG-1122AA", status: "ISSUED", checkedInAt: null, syncStatus: "SYNCED" }
+                ];
+              }
+              state.adminMessage = { cls: "alert-ok", text: "✓ Padrón cerrado descargado en disco. Ya puedes operar offline en S06." };
+              render();
+            };
+          }
+
+          var scanBtn = document.getElementById("openScannerBtn");
+          if (scanBtn) {
+            scanBtn.onclick = function () { navigateTo("S06"); };
+          }
+        }
+
+        if (state.screen === "S04") {
+          var cardSel = document.getElementById("testCardSelect");
+          if (cardSel) {
+            cardSel.onchange = function () {
+              state.testCardProfile = cardSel.value;
+              state.paymentFeedback = null;
+              render();
+            };
+          }
+          var freeBtn = document.getElementById("issueFreeBtn");
+          if (freeBtn) {
+            freeBtn.onclick = function () {
+              if (state.connectivity !== "ONLINE") return;
+              var ev = state.events.find(function (e) { return e.id === state.selectedEventId; });
+              var newId = "tkt-" + (state.tickets.length + 200);
+              state.tickets.unshift({
+                id: newId,
+                eventId: ev.id,
+                eventTitle: ev.title,
+                location: ev.location,
+                startsAt: ev.startsAt,
+                shortCode: "STG-" + Math.random().toString(16).slice(2, 8).toUpperCase(),
+                qrToken: "free-" + Date.now(),
+                status: "ISSUED",
+                totalPaidCents: 0,
+                synced: true
+              });
+              ev.issuedCount += 1;
+              state.selectedTicketId = newId;
+              navigateTo("S05");
+            };
+          }
+          var payBtn = document.getElementById("simulatePayBtn");
+          if (payBtn) {
+            payBtn.onclick = function () {
+              if (state.connectivity !== "ONLINE") return;
+              if (state.testCardProfile.startsWith("4000")) {
+                state.paymentFeedback = {
+                  cls: "alert-err",
+                  text: "DECLINED (simulado): la tarjeta de prueba fue rechazada. No se descontó cupo ni se emitió QR."
+                };
+                render();
+                return;
+              }
+              var ev = state.events.find(function (e) { return e.id === state.selectedEventId; });
+              var fee = calcFeeCents(ev.basePriceCents);
+              var total = ev.basePriceCents + fee;
+              var newId = "tkt-" + (state.tickets.length + 200);
+              state.tickets.unshift({
+                id: newId,
+                eventId: ev.id,
+                eventTitle: ev.title,
+                location: ev.location,
+                startsAt: ev.startsAt,
+                shortCode: "STG-" + Math.random().toString(16).slice(2, 8).toUpperCase(),
+                qrToken: "paid-" + Date.now(),
+                status: "ISSUED",
+                totalPaidCents: total,
+                synced: true
+              });
+              ev.issuedCount += 1;
+              state.selectedTicketId = newId;
+              navigateTo("S05");
+            };
+          }
+        }
+
+        if (state.screen === "S05") {
+          document.querySelectorAll("[data-select-ticket]").forEach(function (b) {
+            b.onclick = function () {
+              state.selectedTicketId = b.dataset.selectTicket;
+              render();
+            };
+          });
+        }
+
+        if (state.screen === "S06") {
+          var roster = state.rosterByEvent["evt-2"] || [];
+          document.getElementById("scanValidBtn").onclick = function () {
+            var next = roster.find(function (r) { return r.status === "ISSUED"; });
+            if (!next) {
+              state.scannerVerdict = {
+                cls: "alert-warn",
+                title: "Padrón completado",
+                detail: "Todos los asistentes del padrón de prueba ya registraron ingreso."
+              };
+              render();
+              return;
+            }
+            next.status = "USED";
+            next.checkedInAt = nowIsoShort();
+            next.syncStatus = "PENDING_SYNC";
+            if (navigator.vibrate) navigator.vibrate(40);
+            state.scannerVerdict = {
+              cls: "alert-ok",
+              title: "✓ INGRESO VÁLIDO (ISSUED → USED)",
+              detail: next.attendeeName + " (" + next.shortCode + ") · Guardado en disco local como PENDING_SYNC."
+            };
+            render();
+          };
+
+          document.getElementById("scanDuplicateBtn").onclick = function () {
+            var used = roster.find(function (r) { return r.status === "USED"; }) || roster[1];
+            state.scannerVerdict = {
+              cls: "alert-err",
+              title: "✕ TICKET YA UTILIZADO (D01)",
+              detail: used.attendeeName + " (" + used.shortCode + ") ya ingresó el " + used.checkedInAt + "."
+            };
+            render();
+          };
+
+          document.getElementById("scanInvalidBtn").onclick = function () {
+            state.scannerVerdict = {
+              cls: "alert-err",
+              title: "✕ TICKET INVÁLIDO / NO PERTENECE AL EVENTO",
+              detail: "El código QR escaneado no coincide con ningún registro del padrón descargado."
+            };
+            render();
+          };
+
+          document.getElementById("syncNowBtn").onclick = function () {
+            if (state.connectivity !== "ONLINE") return;
+            var count = 0;
+            roster.forEach(function (r) {
+              if (r.syncStatus === "PENDING_SYNC") {
+                r.syncStatus = "SYNCED";
+                count++;
+              }
+            });
+            state.lastSyncedAt = nowIsoShort();
+            state.scannerVerdict = {
+              cls: "alert-ok",
+              title: "✓ Sincronización idempotente completada",
+              detail: count + " ingreso(s) confirmado(s) en el servidor (SYNCED)."
+            };
+            render();
+          };
+        }
+      }
+
+      function render() {
+        renderHeaderAndChrome();
+        var body = document.getElementById("screenBody");
+        var views = {
+          S01: renderS01,
+          S02: renderS02,
+          S03: renderS03,
+          S04: renderS04,
+          S05: renderS05,
+          S06: renderS06
+        };
+        body.innerHTML = (views[state.screen] || renderS01)();
+        bindScreenEvents();
+      }
+
+      /* Eventos del panel externo del simulador */
+      document.querySelectorAll("[data-net]").forEach(function (btn) {
+        btn.onclick = function () {
+          state.connectivity = btn.dataset.net;
+          document.querySelectorAll("[data-net]").forEach(function (b) {
+            b.setAttribute("aria-pressed", String(b === btn));
+          });
+          var hints = {
+            ONLINE: "Estado actual: En línea. Operaciones remotas y sincronización habilitadas.",
+            OFFLINE_NO_NETWORK: "P03/P06 activo: Sin red. Auth/pagos/crear evento bloqueados; S05 y S06 100% activos.",
+            REMOTE_UNAVAILABLE: "P09 activo: Wi-Fi activo pero servidor caído. Degradación controlada sin pérdida de datos."
+          };
+          document.getElementById("simHint").textContent = hints[state.connectivity];
+          render();
+        };
+      });
+
+      document.querySelectorAll("[data-view-mode]").forEach(function (btn) {
+        btn.onclick = function () {
+          state.viewMode = btn.dataset.viewMode;
+          document.querySelectorAll("[data-view-mode]").forEach(function (b) {
+            b.setAttribute("aria-pressed", String(b === btn));
+          });
+          render();
+        };
+      });
+
+      document.querySelectorAll("[data-jump]").forEach(function (btn) {
+        btn.onclick = function () {
+          var target = btn.dataset.jump;
+          if (target !== "S01" && !state.user) {
+            state.user = { id: "usr-demo", email: "camila.vega@correo.ec", name: "Camila Vega" };
+          }
+          if (target === "S03") {
+            state.selectedEventId = "evt-2";
+            state.adminMode = "manage";
+          }
+          navigateTo(target);
+        };
+      });
+
+      document.getElementById("toggleDarkPhoneBtn").onclick = function (e) {
+        state.phoneDark = !state.phoneDark;
+        e.currentTarget.setAttribute("aria-pressed", String(state.phoneDark));
+        render();
+      };
+
+      document.getElementById("toggleKeyboardBtn").onclick = function (e) {
+        state.keyboardOpen = !state.keyboardOpen;
+        e.currentTarget.setAttribute("aria-pressed", String(state.keyboardOpen));
+        render();
+      };
+
+      document.getElementById("resetDemoBtn").onclick = function () {
+        state = createInitialState();
+        document.querySelectorAll("[data-net]").forEach(function (b) {
+          b.setAttribute("aria-pressed", String(b.dataset.net === "ONLINE"));
+        });
+        document.querySelectorAll("[data-view-mode]").forEach(function (b) {
+          b.setAttribute("aria-pressed", String(b.dataset.viewMode === "ready"));
+        });
+        render();
+      };
+
+      render();
+    })();
+  </script>
+</body>
+</html>
