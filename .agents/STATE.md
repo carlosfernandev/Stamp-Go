@@ -1,8 +1,8 @@
 # Estado Actual del Proyecto (Handoff Vivo)
 
-- **Fase actual:** Fase 1 de Arquitectura prácticamente cerrada — `docs/SRS/`, `docs/ADR/` (`ADR-001`–`ADR-004`), `docs/SAD/` (`01`–`05`) y configuración agéntica (`AGENTS.md`, `.opencode/`, `.agents/`) completados sobre el stack definitivo (**Flutter · Ruta A** + **Python 3.12 / FastAPI** + **PostgreSQL 16** en **Docker Compose**). El capítulo `03` del SRS quedó **modularizado por bloques funcionales (`B1`–`B4`)** en el último commit subido. Pendiente redactar `docs/wireframes/WIREFRAMES.md` y `docs/planificacion/` (RACI + trazabilidad), o iniciar el scaffolding de `backend/` y `mobile/` (aún inexistentes en el repo).
-- **Último commit subido:** `7d21978` — *clasificar requisitos funcionales por bloque* (2026-12-12 18:12 -0500, rama `main` = `origin/main`, 17 archivos, `+595`/`-538`). Árbol sin cambios previos a esta actualización de handoff.
-- **Última actualización:** 2026-12-12
+- **Fase actual:** Fase 1 (Especificación, Arquitectura, Prototipo y Planificación) **completada** — `docs/SRS/`, `docs/ADR/` (`ADR-001`–`ADR-004`), `docs/SAD/` (`01`–`05`), `docs/prototipo/index.html`, `docs/planificacion/` (`STG-01`–`STG-20` para Carlos, Paulo y Angel) y configuración agéntica completados sobre el stack definitivo (**Flutter · Ruta A** + **Python 3.12 / FastAPI** + **PostgreSQL 16** en **Docker Compose**). Listo para iniciar **Fase 2: Infraestructura y Backend (`EP-01` / `EP-02`)**.
+- **Último commit previo:** `8a53a00` — *feat: prototipo visual para stakholders* (rama `main` = `origin/main`).
+- **Última actualización:** 2026-12-14
 - **Fuentes de verdad de alcance:** `INDICACIONES-RETO/` (`parte1.md`–`parte5.md`, reto *Beyond the Browser*, pruebas `P01`–`P10` y rúbrica) y `CONTEXTO.md` (dominio real de **StampGo**).
 
 ## Stack canónico aprobado (`ADR-001` a `ADR-004`)
@@ -22,22 +22,26 @@
   - [x] **Capítulo `03` modularizado por bloques** (`docs/SRS/03-requisitos-funcionales/`, commit `7d21978`): el monolito `docs/SRS/03-requisitos-funcionales.md` (520 líneas) fue eliminado y reemplazado por un índice `README.md` (matriz `RF01`–`RF12` ↔ `RF-001`–`RF-016`, mapa de pantallas `S01`–`S06` y contratos lógicos de comunicación/QR) más 4 archivos: `B1-base-movil-y-sesion.md` (`RF-001`–`RF-005`), `B2-gestion-eventos-y-padron.md` (`RF-006`–`RF-008`), `B3-catalogo-pagos-y-tickets-qr.md` (`RF-009`–`RF-012`) y `B4-checkin-offline-resiliencia-y-sync.md` (`RF-013`–`RF-016`). Las referencias activas (`AGENTS.md`, los 3 skills de `.agents/skills/`, `docs/SAD/02`–`03` y `docs/SRS/02`, `05`, `06`) ya apuntan a `03-requisitos-funcionales/README.md`; la única mención residual al monolito es histórica en `odd/tasks/srs-documentation.md`.
 - [x] **ADR** (`docs/ADR/README.md`, `000-template.md` y `ADR-001`–`ADR-004`): justificación de Flutter Ruta A, SQLite + Keystore + sync idempotente, FastAPI + PostgreSQL en Docker Compose + builder APK opcional, y QR de 256 bits + pasarela simbólica en centavos (`+8%`).
 - [x] **SAD** (`docs/SAD/README.md` y capítulos `01`–`05`): vistas C4, máquinas de estado y secuencias Mermaid, modelos ER PostgreSQL/SQLite, contratos REST `/api/v1/*`, despliegue Docker Compose + APK, seguridad, observabilidad y resumen ADR.
+- [x] **Prototipo interactivo** (`docs/prototipo/index.html`, `8a53a00`): pantallas `S01`–`S06`, paleta ciruela/hielo, simulador de conectividad, cálculo `8%`, QR offline y validaciones base.
+- [x] **Planificación** (`docs/planificacion/`): `README.md`, `01-matriz-raci.md` (`EP-01`–`EP-05` para Carlos, Paulo y Angel), `02-matriz-trazabilidad.md` (`STG-01`–`STG-20` ↔ `RF`/`RNF`/`P01`–`P10`/`D01`–`D03`/Rúbrica `100%`) y `03-issues-github.md` (**Issues `#1`–`#20` publicados en GitHub** vía `gh` CLI).
 - [x] **Configuración agéntica:** `AGENTS.md`, `.opencode/opencode.json`, `.agents/GEMINI.md`, `.agents/.windsurfrules.md`, `.gitignore` y 3 skills en `.agents/skills/` (`mobile-offline-architecture`, `mobile-ui-design`, `data-validation`). Nota: `.atl/skill-registry.md` existe solo en local (ignorado por `.gitignore`), no está versionado.
 
-## Pendientes inmediatos (próximos pasos)
+## Pendientes inmediatos (próximos pasos — Issues `#1`–`#20` en `docs/planificacion/03-issues-github.md`)
 
-- [ ] **Diseño UX y Planificación del equipo:**
-  - `docs/wireframes/WIREFRAMES.md` — wireframes ASCII de baja fidelidad para `S01`–`S06`, flujo de navegación y mapeo contra endpoints `/api/v1/*`.
-  - `docs/planificacion/` — confirmar integrantes y roles del equipo (Flutter Mobile / FastAPI Backend / Persistencia, Sync & QA) para redactar `01-matriz-raci.md` y `02-matriz-trazabilidad.md` (`STG-01`..`STG-XX`).
-- [ ] **Implementación por épicas (una vez cerrada la planificación):**
-  - `docker-compose.yml` + `.env.example` + `backend/` (FastAPI + Alembic + PostgreSQL 16 + tests `pytest`).
-  - `mobile/` (Flutter 3 en 4 capas + SQLite + Keystore + pantallas `S01`–`S06` + tests `flutter test` + compilación `stampgo.apk`).
-  - Ejecución y evidencias en vivo del protocolo `P01`–`P10` y `D01`–`D03`.
+- [ ] **EP-01 · Infraestructura y Base Backend (`STG-01` [#1] – `STG-03` [#3]):**
+  - `docker-compose.yml` + `.env.example` + `backend/` (FastAPI + SQLAlchemy 2.0 + Alembic + PostgreSQL 16 + `HTTP 422` + `GET /api/v1/health`).
+- [ ] **EP-02 · API de Negocio (`STG-04` [#4] – `STG-07` [#7]):**
+  - Auth JWT/bcrypt, eventos/corte `±24 h`, padrón cerrado, pasarela simbólica `+8%` con `qr_token` de 256 bits, sync idempotente y tests `pytest`.
+- [ ] **EP-03 / EP-04 · Cliente Móvil Flutter (`STG-08` [#8] – `STG-15` [#15]):**
+  - `mobile/` en 4 capas + `sqflite` + Keystore + `ConnectivityProbe` + pantallas `S01`–`S06` + `flutter test`.
+- [ ] **EP-05 · Empaquetado, Pruebas y Entrega (`STG-16` [#16] – `STG-20` [#20]):**
+  - `stampgo.apk`, evidencias `P01`–`P10` y `D01`–`D03`, `README.md` (14 puntos), video (5–8 min, 3 voces) y PDF único.
+- [ ] *(Opcional)* `docs/wireframes/WIREFRAMES.md` si se requiere respaldo ASCII adicional al prototipo `docs/prototipo/index.html`.
 
 ## Notas de continuidad para el siguiente agente
 
 - Todo nuevo ADR debe registrarse simultáneamente en `docs/ADR/README.md` y en `docs/SAD/05-decisiones-arquitectonicas-adr.md`.
-- Antes de redactar `docs/planificacion/01-matriz-raci.md`, confirma con el usuario los integrantes definitivos del equipo para no asumir nombres o roles de proyectos anteriores sin validación.
+- Trabaja por ticket `STG-01`–`STG-20` respetando el responsable (`A`) y los DoD de `docs/planificacion/02-matriz-trazabilidad.md`.
 - Respeta estrictamente los contratos de `docs/SAD/03-datos-y-contratos.md` (centavos enteros, `HTTP 422` por campo, perfiles de tarjetas de prueba y payload QR `v: 1`).
 - Para requisitos funcionales usa siempre el índice modular `docs/SRS/03-requisitos-funcionales/README.md` y el bloque dueño (`B1`–`B4`); el monolito `docs/SRS/03-requisitos-funcionales.md` ya no existe (eliminado en `7d21978`), no lo recrees ni lo enlaces.
 - Actualiza este archivo al cerrar cada tarea.
