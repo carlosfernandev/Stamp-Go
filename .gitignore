@@ -17,6 +17,13 @@ local.properties
 .DS_Store
 Thumbs.db
 
+# Python / Backend local caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
 # Wireframe reference kits: heavy vector sources stay local only (never committed)
 docs/wireframes/**/*.ai
 docs/wireframes/**/*.eps
