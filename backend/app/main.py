@@ -3,6 +3,7 @@ from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 
 from app.api.auth import router as auth_router
+from app.api.events import router as events_router
 from app.core.config import get_settings
 from app.core.errors import install_exception_handlers
 from app.core.observability import configure_logging, log_event, new_request_id
@@ -16,6 +17,7 @@ logger = configure_logging(settings.log_level)
 app = FastAPI(title="StampGo API", version="0.1.0")
 install_exception_handlers(app)
 app.include_router(auth_router)
+app.include_router(events_router)
 
 
 @app.middleware("http")
