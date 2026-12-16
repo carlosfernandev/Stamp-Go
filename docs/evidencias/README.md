@@ -23,7 +23,11 @@ Bitácora de ejecución del protocolo de pruebas (`docs/SRS/05-plan-de-pruebas.m
 | **P05** | Navegación y operación offline | [P05](P05.md) | ✅ S02/S04 desde caché, QR en S05 y S06 con padrón y cámara activa sin red |
 | **P06** | Degradación controlada en escritura | [P06](P06.md) | ✅ Crear offline bloqueado con la causa real; cero cambios locales |
 | **D03** | Logout y aislamiento multiusuario | [D03](D03.md) | ✅ Purga total: el segundo usuario no ve ningún QR del anterior |
+| **P07** | Restablecimiento de red y sincronización | [P07](P07.md) | ✅ Cola `PENDING_SYNC` → `SYNCED` conservando la hora offline (verificado en BD) |
+| **P08** | Cambio en servidor reflejado localmente | [P08](P08.md) | ✅ Evento creado por API aparece al refrescar y persiste |
+| **P09** | Caída del backend con Internet activo | [P09](P09.md) | ✅ «Servidor no disponible» ≠ «Sin conexión»; caché operativa |
+| **P10** | Recuperación del backend sin reinstalar | [P10](P10.md) | ✅ «En línea» con sello nuevo sin reinstalar ni reloguear |
+| **D01** | Rechazo de QR duplicado e inválido en puerta | [D01](D01.md) | ✅ Duplicado con la hora del primer ingreso; ajeno inválido sin tocar disco |
+| **D02** | Comisión exacta del 8% y rechazo en pago simulado | [D02](D02.md) | ✅ 402 sin ticket ni cupo → aprobación $10.80 exacta |
 
-Pendientes para **STG-18**: P07 (sync al reconectar), P08 (cambio en servidor reflejado), P09 (backend caído con Internet activo), P10 (recuperación sin reinstalar), **D01** (duplicado/inválido escaneando físicamente en S06) y **D02** (rechazo→aprobación en pago simulado hasta el centavo).
-
-> Nota de las capturas P04/P05-QR: se tomaron con el binario previo al cableado del banner en S05/S03 (posterior en este mismo ticket); el banner de esas pantallas se evidencia en las capturas de P03, P05-S04 y P06. La lógica de escaneo en puerta (válido/duplicado/inválido y sync) se verifica de forma automatizada en la suite de STG-15 y su evidencia física con cámara es materia de D01/P07 en STG-18.
+> Nota de las capturas P04/P05-QR de STG-17: se tomaron con el binario previo al cableado del banner en S05/S03 (posterior en ese mismo ticket); el banner de esas pantallas se evidencia en las capturas de P03, P05-S04 y P06. El escaneo físico en puerta y su sincronización se ejecutaron en STG-18 (D01/P07).
