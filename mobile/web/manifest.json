@@ -1,0 +1,35 @@
+{
+  "name": "StampGo · Beyond the Browser",
+  "short_name": "StampGo",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#2F0C24",
+  "theme_color": "#2F0C24",
+  "description": "Gestión y validación de tickets digitales QR Offline First.",
+  "orientation": "portrait-primary",
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "icons/Icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/Icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/Icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/Icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
