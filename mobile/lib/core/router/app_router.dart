@@ -8,6 +8,7 @@ import '../../features/events/presentation/s03_manage_event_screen.dart';
 import '../../features/events/presentation/s04_event_detail_screen.dart';
 import '../../features/tickets/presentation/s05_my_tickets_screen.dart';
 import '../config/app_config.dart';
+import '../connectivity/connectivity_probe.dart';
 import 'app_routes.dart';
 
 /// Builds the [GoRouter] connecting S01–S06 without dead-end routes.
@@ -23,7 +24,10 @@ GoRouter buildAppRouter({
       GoRoute(
         path: AppRoutes.auth,
         name: 's01-auth',
-        builder: (context, state) => S01AuthScreen(config: config),
+        builder: (context, state) => S01AuthScreen(
+          config: config,
+          probe: ConnectivityProbe(config: config),
+        ),
       ),
       GoRoute(
         path: AppRoutes.events,
