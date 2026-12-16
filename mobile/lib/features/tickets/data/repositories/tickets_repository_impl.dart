@@ -105,9 +105,7 @@ class TicketsRepositoryImpl implements TicketsRepository {
     return outcome;
   }
 
-  Future<PurchaseOutcome> _remoteOrDegraded(
-    Future<PurchaseOutcome> Function() operation,
-  ) async {
+  Future<T> _remoteOrDegraded<T>(Future<T> Function() operation) async {
     try {
       return await operation();
     } on TicketFailure catch (failure) {
@@ -181,5 +179,41 @@ class TicketsRepositoryImpl implements TicketsRepository {
       eventLocation: eventLocation,
       eventStartsAtIso: eventStartsAtIso,
     );
+  }
+
+  @override
+  Future<List<StoredTicket>> myTickets() async {
+    final session = await secureSessionStore.readSession();
+    if (session == null) return const [];
+    final rows = await localStore.getMyTickets();
+    // Disk-only read (RF-012): filtered to the signed-in user so a
+    // previous user's QR is never visible after a switch (D03).
+    return rows
+        .map(StoredTicket.fromRow)
+        .where((ticket) => ticket.userId == session.userId)
+        .toList();
+  }
+
+  @override
+  Future<List<StoredTicket>> refreshMyTickets() async {
+    await _requireHealthyServer();
+    final session = await secureSessionStore.readSession();
+    if (session == null) {
+      throw const TicketFailure(TicketFailureKind.conflict);
+    }
+    final fresh = await _remoteOrDegraded(
+      () => remote.fetchMyTickets(session.accessToken, userId: session.userId),
+    );
+    await localStore.replaceMyTickets(
+      tickets: [for (final ticket in fresh) ticket.toRow()],
+      syncedAtUtc: DateTime.now().toUtc().toIso8601String(),
+    );
+    return fresh;
+  }
+
+  @override
+  Future<DateTime?> lastSyncedAt() async {
+    final raw = await localStore.lastSyncedAt(LocalStore.myTicketsResource);
+    return raw == null ? null : DateTime.parse(raw).toUtc();
   }
 }

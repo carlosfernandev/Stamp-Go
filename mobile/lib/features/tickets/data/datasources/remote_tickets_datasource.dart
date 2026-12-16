@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:dio/dio.dart';
 
 import '../../../../core/config/app_config.dart';
@@ -17,6 +19,12 @@ abstract class RemoteTicketsDataSource {
     required String cvv,
     required int expectedTotalCents,
     required String accessToken,
+  });
+
+  /// `GET /tickets/me`: confirmed tickets of the authenticated user.
+  Future<List<StoredTicket>> fetchMyTickets(
+    String accessToken, {
+    required String userId,
   });
 }
 
@@ -80,6 +88,38 @@ class DioRemoteTicketsDataSource implements RemoteTicketsDataSource {
           : TicketPayment.fromJson(paymentJson as Map<String, dynamic>),
       ticket: IssuedTicket.fromJson(body['ticket'] as Map<String, dynamic>),
     );
+  }
+
+  @override
+  Future<List<StoredTicket>> fetchMyTickets(
+    String accessToken, {
+    required String userId,
+  }) async {
+    try {
+      final response = await _dio.get<dynamic>(
+        '/api/v1/tickets/me',
+        options: _auth(accessToken),
+      );
+      final list = response.data as List<dynamic>;
+      return list.map((item) {
+        final json = item as Map<String, dynamic>;
+        final payload = json['qrPayload'] as Map<String, dynamic>?;
+        // Canonical key order (v,eventId,ticketId,qrToken) for S06.
+        final payloadJson = jsonEncode({
+          'v': payload?['v'] ?? 1,
+          'eventId': payload?['eventId'] ?? json['eventId'],
+          'ticketId': payload?['ticketId'] ?? json['ticketId'],
+          'qrToken': payload?['qrToken'] ?? json['qrToken'],
+        });
+        return StoredTicket.fromMeJson(
+          json,
+          userId: userId,
+          qrPayloadJson: payloadJson,
+        );
+      }).toList();
+    } on DioException catch (error) {
+      throw _mapError(error);
+    }
   }
 
   @override

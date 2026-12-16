@@ -110,6 +110,15 @@ class _FakeTicketsRepository implements TicketsRepository {
     if (error != null) throw error!;
     return next!;
   }
+
+  @override
+  Future<List<StoredTicket>> myTickets() async => [];
+
+  @override
+  Future<List<StoredTicket>> refreshMyTickets() async => [];
+
+  @override
+  Future<DateTime?> lastSyncedAt() async => null;
 }
 
 PurchaseOutcome _approved() => PurchaseOutcome(

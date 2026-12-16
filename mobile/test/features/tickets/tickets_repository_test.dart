@@ -36,6 +36,18 @@ class _FakeRemote implements RemoteTicketsDataSource {
     if (error != null) throw error!;
     return next!;
   }
+
+  List<StoredTicket> myTicketsResult = [];
+
+  @override
+  Future<List<StoredTicket>> fetchMyTickets(
+    String accessToken, {
+    required String userId,
+  }) async {
+    calls++;
+    if (error != null) throw error!;
+    return myTicketsResult;
+  }
 }
 
 IssuedTicket _ticket() => IssuedTicket(

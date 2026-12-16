@@ -87,6 +87,22 @@ class LocalStore {
     });
   }
 
+  /// Atomically replaces the whole local ticket snapshot (online
+  /// refresh): a failure mid-write keeps the previous snapshot.
+  Future<void> replaceMyTickets({
+    required List<Map<String, Object?>> tickets,
+    required String syncedAtUtc,
+  }) async {
+    final db = await _db;
+    await db.transaction((txn) async {
+      await txn.delete('my_tickets');
+      for (final ticket in tickets) {
+        await txn.insert('my_tickets', ticket);
+      }
+      await _setSyncedAt(txn, myTicketsResource, syncedAtUtc);
+    });
+  }
+
   Future<List<Map<String, Object?>>> getMyTickets() async {
     final db = await _db;
     return db.query('my_tickets', orderBy: 'issued_at DESC');
