@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/config/app_config.dart';
+import '../../core/connectivity/connectivity_probe.dart';
 import '../../core/router/app_routes.dart';
 import '../../core/theme/stampgo_tokens.dart';
+import 'connectivity_banner.dart';
 
 /// Shared responsive scaffold for StampGo screens (`S01`–`S06`).
 class StampGoScaffold extends StatelessWidget {
@@ -14,6 +16,8 @@ class StampGoScaffold extends StatelessWidget {
     required this.body,
     this.showBackToEvents = true,
     this.bottomNavigationBar,
+    this.connectivityStatus,
+    this.lastSyncedAt,
   });
 
   final String title;
@@ -21,6 +25,13 @@ class StampGoScaffold extends StatelessWidget {
   final Widget body;
   final bool showBackToEvents;
   final Widget? bottomNavigationBar;
+
+  /// Communication world for the non-blocking banner (STG-10). When
+  /// null, no banner is rendered (stub screens not yet wired).
+  final StampGoConnectivity? connectivityStatus;
+
+  /// `lastSyncedAt` shown next to the banner state (tabular seal).
+  final DateTime? lastSyncedAt;
 
   @override
   Widget build(BuildContext context) {
@@ -64,6 +75,11 @@ class StampGoScaffold extends StatelessWidget {
                     ),
                   ],
                 ),
+              ),
+            if (connectivityStatus != null)
+              ConnectivityBanner(
+                status: connectivityStatus!,
+                lastSyncedAt: lastSyncedAt,
               ),
             Expanded(
               child: SingleChildScrollView(
