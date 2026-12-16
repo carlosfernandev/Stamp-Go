@@ -1,0 +1,6 @@
+{"timestamp": "2026-12-16T02:43:26Z", "level": "INFO", "event": "HTTP_REQUEST", "request_id": "e5c00019-8417-40cc-92a9-fa1be504d32e", "method": "POST", "path": "/api/v1/events/9b766f3a-2c00-4c4a-95b9-ced2c728e8b3/checkins/sync", "status_code": 200}
+INFO:     192.168.1.52:41112 - "POST /api/v1/events/9b766f3a-2c00-4c4a-95b9-ced2c728e8b3/checkins/sync HTTP/1.1" 200 OK
+{"timestamp": "2026-12-16T02:45:11Z", "level": "INFO", "event": "HTTP_REQUEST", "request_id": "c02f68b3-6343-41c6-b948-e3a66525a066", "method": "POST", "path": "/api/v1/events/abedbdf4-bc29-46dc-9f60-846d729e680c/tickets/purchase", "status_code": 402}
+INFO:     192.168.1.52:41134 - "POST /api/v1/events/abedbdf4-bc29-46dc-9f60-846d729e680c/tickets/purchase HTTP/1.1" 402 Payment Required
+{"timestamp": "2026-12-16T02:46:17Z", "level": "INFO", "event": "HTTP_REQUEST", "request_id": "d5ae9108-0e26-41ad-8217-b36f5116707e", "method": "POST", "path": "/api/v1/events/abedbdf4-bc29-46dc-9f60-846d729e680c/tickets/purchase", "status_code": 201}
+INFO:     192.168.1.52:41138 - "POST /api/v1/events/abedbdf4-bc29-46dc-9f60-846d729e680c/tickets/purchase HTTP/1.1" 201 Created
