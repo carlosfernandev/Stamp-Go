@@ -2,6 +2,8 @@
 
 > Aplicación móvil **Offline First** para la generación, gestión, pago simulado y validación de tickets digitales con código QR en eventos gratuitos y pagados, diseñada para operar en puerta sin conexión a Internet desde un único punto autorizado y sincronizar ingresos de forma idempotente al recuperar conectividad.
 
+![Wireframe minimalista de resiliencia Offline First en StampGo](docs/wireframes/stampgo-resilience-wireframe.jpg)
+
 ---
 
 ## 1. Nombre y descripción de la aplicación
