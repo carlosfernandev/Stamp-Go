@@ -26,4 +26,18 @@ abstract class TicketsRepository {
     required String cvv,
     required int expectedTotalCents,
   });
+
+  /// Confirmed tickets of the signed-in user read **from disk only**
+  /// (no network call): the S05 list works in airplane mode and after
+  /// a cold restart (RF-012, P04/P05). Never includes another user's
+  /// tickets (D03).
+  Future<List<StoredTicket>> myTickets();
+
+  /// Online refresh from `GET /tickets/me`; persists the fresh snapshot
+  /// atomically. Refused with the real cause when there is no healthy
+  /// server (the local list remains untouched).
+  Future<List<StoredTicket>> refreshMyTickets();
+
+  /// `lastSyncedAt` of the local tickets snapshot, if ever synced.
+  Future<DateTime?> lastSyncedAt();
 }

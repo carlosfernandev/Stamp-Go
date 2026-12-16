@@ -76,6 +76,119 @@ class TicketPayment {
   );
 }
 
+/// A confirmed ticket as persisted locally (`my_tickets`, SAD/03 §3.2)
+/// and served by `GET /tickets/me`. This is what S05 renders offline.
+class StoredTicket {
+  const StoredTicket({
+    required this.ticketId,
+    required this.userId,
+    required this.eventId,
+    required this.eventTitle,
+    required this.eventLocation,
+    required this.eventStartsAt,
+    required this.qrToken,
+    required this.qrPayloadJson,
+    required this.shortCode,
+    required this.status,
+    required this.totalPaidCents,
+    required this.issuedAt,
+    required this.checkedInAt,
+    required this.syncOrigin,
+  });
+
+  final String ticketId;
+  final String userId;
+  final String eventId;
+  final String eventTitle;
+  final String eventLocation;
+  final DateTime? eventStartsAt;
+  final String qrToken;
+  final String qrPayloadJson;
+  final String shortCode;
+  final String status;
+  final int totalPaidCents;
+  final DateTime? issuedAt;
+  final DateTime? checkedInAt;
+  final String syncOrigin;
+
+  /// Canonical QR payload string (`v:1` contract): same JSON the
+  /// scanner in S06 parses — event, ticket and opaque secret.
+  String get qrPayloadString {
+    // Stored payloads were encoded by this app in canonical key order;
+    // fall back to rebuilding it from the columns when needed.
+    if (qrPayloadJson.isNotEmpty) return qrPayloadJson;
+    return '{"v":1,"eventId":"$eventId","ticketId":"$ticketId",'
+        '"qrToken":"$qrToken"}';
+  }
+
+  factory StoredTicket.fromRow(Map<String, Object?> row) => StoredTicket(
+    ticketId: row['ticket_id'] as String,
+    userId: (row['user_id'] ?? '') as String,
+    eventId: (row['event_id'] ?? '') as String,
+    eventTitle: (row['event_title'] ?? '') as String,
+    eventLocation: (row['event_location'] ?? '') as String,
+    eventStartsAt: row['event_starts_at'] == null
+        ? null
+        : DateTime.parse(row['event_starts_at'] as String).toUtc(),
+    qrToken: (row['qr_token'] ?? '') as String,
+    qrPayloadJson: (row['qr_payload_json'] ?? '') as String,
+    shortCode: (row['short_code'] ?? '') as String,
+    status: (row['status'] ?? 'ISSUED') as String,
+    totalPaidCents: (row['total_paid_cents'] as num?)?.toInt() ?? 0,
+    issuedAt: row['issued_at'] == null
+        ? null
+        : DateTime.parse(row['issued_at'] as String).toUtc(),
+    checkedInAt: row['checked_in_at'] == null
+        ? null
+        : DateTime.parse(row['checked_in_at'] as String).toUtc(),
+    syncOrigin: (row['sync_origin'] ?? 'CONFIRMED_SERVER') as String,
+  );
+
+  factory StoredTicket.fromMeJson(
+    Map<String, dynamic> json, {
+    required String userId,
+    required String qrPayloadJson,
+  }) => StoredTicket(
+    ticketId: json['ticketId'] as String,
+    userId: userId,
+    eventId: json['eventId'] as String,
+    eventTitle: (json['eventTitle'] ?? '') as String,
+    eventLocation: (json['location'] ?? '') as String,
+    eventStartsAt: json['startsAt'] == null
+        ? null
+        : DateTime.parse(json['startsAt'] as String).toUtc(),
+    qrToken: (json['qrToken'] ?? '') as String,
+    qrPayloadJson: qrPayloadJson,
+    shortCode: (json['shortCode'] ?? '') as String,
+    status: (json['status'] ?? 'ISSUED') as String,
+    totalPaidCents: (json['totalPaidCents'] as num?)?.toInt() ?? 0,
+    issuedAt: json['issuedAt'] == null
+        ? null
+        : DateTime.parse(json['issuedAt'] as String).toUtc(),
+    checkedInAt: json['checkedInAt'] == null
+        ? null
+        : DateTime.parse(json['checkedInAt'] as String).toUtc(),
+    syncOrigin: 'CONFIRMED_SERVER',
+  );
+
+  Map<String, Object?> toRow() => {
+    'ticket_id': ticketId,
+    'user_id': userId,
+    'event_id': eventId,
+    'event_title': eventTitle,
+    'event_location': eventLocation,
+    'event_starts_at': eventStartsAt?.toIso8601String(),
+    'qr_token': qrToken,
+    'qr_payload_json': qrPayloadJson,
+    'short_code': shortCode,
+    'status': status,
+    'total_paid_cents': totalPaidCents,
+    'issued_at': issuedAt?.toIso8601String(),
+    'checked_in_at': checkedInAt?.toIso8601String(),
+    'sync_origin': syncOrigin,
+  };
+}
+
 /// Outcome of a purchase attempt: approved means a ticket was issued
 /// (and persisted locally by the repository); declined means the test
 /// profile rejected the payment — no ticket, no seat consumed (D02).
