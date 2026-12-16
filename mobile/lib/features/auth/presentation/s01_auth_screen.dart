@@ -10,6 +10,7 @@ import '../data/repositories/auth_repository_impl.dart';
 import '../domain/auth_failure.dart';
 import '../domain/auth_repository.dart';
 import '../domain/auth_validator.dart';
+import 'logout_flow.dart';
 
 /// S01 · Acceso y Registro (RF-003 a RF-005).
 ///
@@ -156,34 +157,8 @@ class _S01AuthScreenState extends State<S01AuthScreen> {
   }
 
   Future<void> _logout() async {
-    final pending = await _repository.pendingSyncCount();
-    if (!mounted) return;
-    final dialogResult = pending == 0
-        ? true
-        : await showDialog<bool>(
-            context: context,
-            builder: (context) => AlertDialog(
-              title: const Text('Cerrar sesión'),
-              content: Text(
-                'Tienes $pending ingresos sin sincronizar. '
-                'Si cierras sesión ahora se perderán. ¿Continuar?',
-              ),
-              actions: [
-                TextButton(
-                  onPressed: () => Navigator.of(context).pop(false),
-                  child: const Text('Cancelar'),
-                ),
-                FilledButton(
-                  onPressed: () => Navigator.of(context).pop(true),
-                  child: const Text('Cerrar sesión'),
-                ),
-              ],
-            ),
-          );
-    final confirmed = dialogResult == true;
-    if (!confirmed || !mounted) return;
-    await _repository.logout();
-    if (mounted) {
+    final closed = await confirmAndLogout(context, _repository);
+    if (closed && mounted) {
       setState(() {
         _hasStoredSession = false;
         _password.clear();
