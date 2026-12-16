@@ -221,6 +221,62 @@ class LocalStore {
     );
   }
 
+  /// Advances a resource `lastSyncedAt` after a real successful sync.
+  Future<void> touchSyncedAt(String resourceKey, String syncedAtUtc) async {
+    final db = await _db;
+    await db.transaction((txn) => _setSyncedAt(txn, resourceKey, syncedAtUtc));
+  }
+
+  /// Marks queue rows (and their roster entries) as `SYNCED` after the
+  /// server confirms them (applied or already processed), in one txn.
+  Future<void> markSyncConfirmed(List<String> operationIds) async {
+    if (operationIds.isEmpty) return;
+    final db = await _db;
+    await db.transaction((txn) async {
+      for (final operationId in operationIds) {
+        final rows = await txn.query(
+          'checkin_sync_queue',
+          columns: ['ticket_id'],
+          where: 'operation_id = ?',
+          whereArgs: [operationId],
+          limit: 1,
+        );
+        await txn.update(
+          'checkin_sync_queue',
+          {'sync_status': 'SYNCED', 'last_error': null},
+          where: 'operation_id = ?',
+          whereArgs: [operationId],
+        );
+        if (rows.isNotEmpty) {
+          await txn.update(
+            'closed_roster_entries',
+            {'sync_state': 'SYNCED'},
+            where: 'ticket_id = ?',
+            whereArgs: [rows.first['ticket_id']],
+          );
+        }
+      }
+    });
+  }
+
+  /// Records a failed sync attempt per rejected operation without
+  /// removing it from the queue (attempts + last server reason).
+  Future<void> recordSyncRejections(
+    Map<String, String> reasonByOperationId,
+  ) async {
+    if (reasonByOperationId.isEmpty) return;
+    final db = await _db;
+    await db.transaction((txn) async {
+      for (final entry in reasonByOperationId.entries) {
+        await txn.rawUpdate(
+          'UPDATE checkin_sync_queue SET attempt_count = attempt_count + 1, '
+          'last_error = ? WHERE operation_id = ?',
+          [entry.value, entry.key],
+        );
+      }
+    });
+  }
+
   /// `lastSyncedAt` of the last *successful* sync for [resourceKey];
   /// null until the first successful one. Failed writes never advance it.
   Future<String?> lastSyncedAt(String resourceKey) async {

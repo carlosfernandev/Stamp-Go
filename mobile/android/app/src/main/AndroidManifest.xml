@@ -2,6 +2,9 @@
     <!-- connectivity_plus (STG-10): distinguish no-network (P03) from
          network-up-but-server-down (P09). -->
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <!-- mobile_scanner (STG-15): gate QR scanning in S06. -->
+    <uses-permission android:name="android.permission.CAMERA"/>
+    <uses-feature android:name="android.hardware.camera" android:required="false"/>
     <application
         android:label="stampgo"
         android:name="${applicationName}"
