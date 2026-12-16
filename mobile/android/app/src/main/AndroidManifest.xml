@@ -1,4 +1,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- connectivity_plus (STG-10): distinguish no-network (P03) from
+         network-up-but-server-down (P09). -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
     <application
         android:label="stampgo"
         android:name="${applicationName}"
