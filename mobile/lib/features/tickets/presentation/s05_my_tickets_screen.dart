@@ -117,6 +117,7 @@ class _S05MyTicketsScreenState extends State<S05MyTicketsScreen> {
       showBackToEvents: false,
       connectivityStatus: _connectivity,
       lastSyncedAt: _lastSyncedAt,
+      testTag: 'P04 · P05 · D03',
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -141,6 +142,12 @@ class _S05MyTicketsScreenState extends State<S05MyTicketsScreen> {
             ),
             const SizedBox(height: 16),
             QrTicketViewer(ticket: selected),
+            const SizedBox(height: 8),
+            Text(
+              'Lienzo claro de alto contraste con zona silenciosa ≥ 4 módulos.',
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: 12, color: tokens.inkSecondary),
+            ),
           ] else ...[
             Row(
               children: [
@@ -150,6 +157,25 @@ class _S05MyTicketsScreenState extends State<S05MyTicketsScreen> {
                     style: Theme.of(
                       context,
                     ).textTheme.titleMedium?.copyWith(color: tokens.inkPrimary),
+                  ),
+                ),
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 4,
+                  ),
+                  decoration: BoxDecoration(
+                    color: tokens.surfaceCard,
+                    borderRadius: BorderRadius.circular(999),
+                    border: Border.all(color: tokens.borderControl),
+                  ),
+                  child: Text(
+                    '100% Offline',
+                    style: TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w700,
+                      color: tokens.inkPrimary,
+                    ),
                   ),
                 ),
                 IconButton(

@@ -18,6 +18,7 @@ class StampGoScaffold extends StatelessWidget {
     this.bottomNavigationBar,
     this.connectivityStatus,
     this.lastSyncedAt,
+    this.testTag,
   });
 
   final String title;
@@ -25,6 +26,9 @@ class StampGoScaffold extends StatelessWidget {
   final Widget body;
   final bool showBackToEvents;
   final Widget? bottomNavigationBar;
+
+  /// Minimalist QA indicator (e.g. `P01 · P04`) shown discreetly in the header.
+  final String? testTag;
 
   /// Communication world for the non-blocking banner (STG-10). When
   /// null, no banner is rendered (stub screens not yet wired).
@@ -44,6 +48,29 @@ class StampGoScaffold extends StatelessWidget {
           overflow: TextOverflow.ellipsis,
         ),
         actions: [
+          if (testTag != null)
+            Center(
+              child: Container(
+                margin: const EdgeInsets.only(right: 8),
+                padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(999),
+                  border: Border.all(
+                    color: tokens.borderControl.withValues(alpha: 0.45),
+                  ),
+                ),
+                child: Text(
+                  testTag!,
+                  style: TextStyle(
+                    fontSize: 10,
+                    fontWeight: FontWeight.w500,
+                    letterSpacing: 0.3,
+                    color: tokens.borderControl,
+                    fontFeatures: const [FontFeature.tabularFigures()],
+                  ),
+                ),
+              ),
+            ),
           if (showBackToEvents)
             IconButton(
               tooltip: 'Ir a Eventos',

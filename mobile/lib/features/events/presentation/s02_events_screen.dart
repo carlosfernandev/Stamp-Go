@@ -104,6 +104,7 @@ class _S02EventsScreenState extends State<S02EventsScreen> {
       showBackToEvents: false,
       connectivityStatus: _result?.connectivity,
       lastSyncedAt: _result?.lastSyncedAt,
+      testTag: 'P02 · P08',
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -166,43 +167,135 @@ class _S02EventsScreenState extends State<S02EventsScreen> {
             )
           else
             for (final event in visible) ...[
-              Card(
-                child: InkWell(
-                  onTap: () => _openEvent(event),
-                  child: Padding(
-                    padding: const EdgeInsets.all(StampGoMetrics.pagePadding),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          event.title,
-                          style: Theme.of(context).textTheme.titleMedium
-                              ?.copyWith(color: tokens.inkPrimary),
+              Builder(
+                builder: (context) {
+                  final status = event.statusAt(now);
+                  final isOpen = status == 'OPEN';
+                  final isOwner = event.creatorId == _currentUserId;
+                  return Card(
+                    child: InkWell(
+                      onTap: () => _openEvent(event),
+                      child: Padding(
+                        padding: const EdgeInsets.all(
+                          StampGoMetrics.pagePadding,
                         ),
-                        const SizedBox(height: 4),
-                        Text(
-                          '${event.location} · '
-                          '${event.startsAt.day.toString().padLeft(2, '0')}/'
-                          '${event.startsAt.month.toString().padLeft(2, '0')}',
-                          style: TextStyle(color: tokens.inkSecondary),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Expanded(
+                                  child: Text(
+                                    event.title,
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .titleMedium
+                                        ?.copyWith(
+                                          color: tokens.inkPrimary,
+                                          fontWeight: FontWeight.w700,
+                                        ),
+                                  ),
+                                ),
+                                const SizedBox(width: 8),
+                                Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 8,
+                                    vertical: 4,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: isOpen
+                                        ? tokens.surfaceBg
+                                        : tokens.inkPrimary,
+                                    borderRadius: BorderRadius.circular(999),
+                                    border: Border.all(
+                                      color: tokens.borderControl,
+                                    ),
+                                  ),
+                                  child: Text(
+                                    status,
+                                    style: TextStyle(
+                                      fontSize: 11,
+                                      fontWeight: FontWeight.w700,
+                                      color: isOpen
+                                          ? tokens.inkPrimary
+                                          : tokens.inkOnAccent,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              '${event.location} · '
+                              '${event.startsAt.day.toString().padLeft(2, '0')}/'
+                              '${event.startsAt.month.toString().padLeft(2, '0')}',
+                              style: TextStyle(color: tokens.inkSecondary),
+                            ),
+                            const SizedBox(height: 6),
+                            Wrap(
+                              spacing: 4,
+                              crossAxisAlignment: WrapCrossAlignment.center,
+                              children: [
+                                Text(
+                                  'Entrada:',
+                                  style: TextStyle(color: tokens.inkSecondary),
+                                ),
+                                Text(
+                                  event.isFree
+                                      ? 'Gratis'
+                                      : '${formatCents(event.basePriceCents)} (+8%)',
+                                  style: TextStyle(
+                                    color: tokens.inkPrimary,
+                                    fontWeight: FontWeight.w700,
+                                    fontFeatures: const [
+                                      FontFeature.tabularFigures(),
+                                    ],
+                                  ),
+                                ),
+                                Text(
+                                  '· Cupos: ${event.issuedCount}/${event.capacity}',
+                                  style: TextStyle(
+                                    color: tokens.inkSecondary,
+                                    fontFeatures: const [
+                                      FontFeature.tabularFigures(),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 10),
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: FilledButton(
+                                    onPressed: () => context.push(
+                                      AppRoutes.eventDetail(event.id),
+                                    ),
+                                    child: const Text('Ver detalle'),
+                                  ),
+                                ),
+                                if (isOwner) ...[
+                                  const SizedBox(
+                                    width: StampGoMetrics.minActionGap,
+                                  ),
+                                  Expanded(
+                                    child: OutlinedButton(
+                                      onPressed: () => context.push(
+                                        AppRoutes.eventManageFor(event.id),
+                                      ),
+                                      child: const Text('Administrar'),
+                                    ),
+                                  ),
+                                ],
+                              ],
+                            ),
+                          ],
                         ),
-                        const SizedBox(height: 4),
-                        Text(
-                          event.isFree
-                              ? 'Gratis'
-                              : '${formatCents(event.basePriceCents)} (+8%)',
-                          style: TextStyle(color: tokens.inkPrimary),
-                        ),
-                        const SizedBox(height: 4),
-                        Text(
-                          '${event.statusAt(now)} · '
-                          'Cupos: ${event.issuedCount}/${event.capacity}',
-                          style: TextStyle(color: tokens.inkSecondary),
-                        ),
-                      ],
+                      ),
                     ),
-                  ),
-                ),
+                  );
+                },
               ),
               const SizedBox(height: 8),
             ],

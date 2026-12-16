@@ -256,6 +256,7 @@ class _S03ManageEventScreenState extends State<S03ManageEventScreen> {
       config: widget.config,
       connectivityStatus: _connectivity,
       lastSyncedAt: _lastSyncedAt,
+      testTag: 'P02 · P06 · P08',
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
