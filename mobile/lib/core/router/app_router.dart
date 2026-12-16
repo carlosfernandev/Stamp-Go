@@ -33,7 +33,10 @@ GoRouter buildAppRouter({
       GoRoute(
         path: AppRoutes.eventManage,
         name: 's03-manage-event',
-        builder: (context, state) => S03ManageEventScreen(config: config),
+        builder: (context, state) => S03ManageEventScreen(
+          config: config,
+          eventId: state.uri.queryParameters['eventId'],
+        ),
       ),
       GoRoute(
         path: AppRoutes.eventDetailPattern,
