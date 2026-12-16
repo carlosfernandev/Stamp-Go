@@ -10,5 +10,10 @@ class AppRoutes {
   static const String checkinPattern = '/events/:eventId/checkin';
 
   static String eventDetail(String eventId) => '/events/$eventId';
+
+  /// S03 manage mode for an existing event (creator); plain
+  /// [eventManage] opens the create form.
+  static String eventManageFor(String eventId) =>
+      '/events/manage?eventId=$eventId';
   static String checkin(String eventId) => '/events/$eventId/checkin';
 }

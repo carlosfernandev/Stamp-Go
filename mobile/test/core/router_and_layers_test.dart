@@ -25,33 +25,22 @@ void main() {
       await tester.pumpWidget(
         StampGoApp(config: config, initialAuthenticated: true),
       );
-      await tester.pumpAndSettle();
+      // S02 arranca su carga local (BD del plugin en test): sin pumpAndSettle.
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
       expect(find.text('S02 · Eventos'), findsOneWidget);
 
-      // S02 -> S03 -> S06 -> S02
-      await tester.tap(find.text('S03 · Crear / Administrar Evento'));
-      await tester.pumpAndSettle();
-      expect(find.text('S03 · Administrar Evento'), findsOneWidget);
+      // S02 (sin red en el test: caché vacía degradada) -> S03 crear.
+      await tester.tap(find.text('Crear evento'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(find.text('S03 · Crear Evento'), findsOneWidget);
+      expect(find.byKey(const Key('eventTitleField')), findsOneWidget);
 
-      await tester.tap(find.text('Abrir S06 · Escáner Check-in'));
-      await tester.pumpAndSettle();
-      expect(find.text('S06 · Escáner Check-in'), findsOneWidget);
-
-      await tester.tap(find.text('Volver a S02 · Eventos'));
-      await tester.pumpAndSettle();
-      expect(find.text('S02 · Eventos'), findsOneWidget);
-
-      // S02 -> S04 -> S05 -> S02
-      await tester.tap(find.text('S04 · Detalle y Pago Simulado'));
-      await tester.pumpAndSettle();
-      expect(find.text('S04 · Detalle del Evento'), findsOneWidget);
-
-      await tester.tap(find.text('Ir a S05 · Mis Tickets'));
-      await tester.pumpAndSettle();
-      expect(find.text('S05 · Mis Tickets'), findsOneWidget);
-
-      await tester.tap(find.text('Volver a S02 · Eventos'));
-      await tester.pumpAndSettle();
+      // Volver a S02 con el botón home del scaffold.
+      await tester.tap(find.byIcon(Icons.home_outlined));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
       expect(find.text('S02 · Eventos'), findsOneWidget);
 
       // Minimum touch target check (>= 48 dp)

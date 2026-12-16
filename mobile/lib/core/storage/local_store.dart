@@ -25,11 +25,10 @@ class LocalStore {
     String resourceKey,
     String syncedAtUtc,
   ) async {
-    await txn.insert(
-      'sync_metadata',
-      {'resource_key': resourceKey, 'last_synced_at': syncedAtUtc},
-      conflictAlgorithm: ConflictAlgorithm.replace,
-    );
+    await txn.insert('sync_metadata', {
+      'resource_key': resourceKey,
+      'last_synced_at': syncedAtUtc,
+    }, conflictAlgorithm: ConflictAlgorithm.replace);
   }
 
   /// Atomically replaces the cached event catalog and advances its
@@ -71,6 +70,23 @@ class LocalStore {
     });
   }
 
+  /// Atomically upserts one cached event (detail refresh) and advances
+  /// the catalog `lastSyncedAt` only after the write lands.
+  Future<void> upsertCachedEvent({
+    required Map<String, Object?> event,
+    required String syncedAtUtc,
+  }) async {
+    final db = await _db;
+    await db.transaction((txn) async {
+      await txn.insert(
+        'cached_events',
+        event,
+        conflictAlgorithm: ConflictAlgorithm.replace,
+      );
+      await _setSyncedAt(txn, eventsResource, syncedAtUtc);
+    });
+  }
+
   Future<List<Map<String, Object?>>> getMyTickets() async {
     final db = await _db;
     return db.query('my_tickets', orderBy: 'issued_at DESC');
@@ -97,6 +113,18 @@ class LocalStore {
       }
       await _setSyncedAt(txn, rosterResource(eventId), syncedAtUtc);
     });
+  }
+
+  /// All locally stored roster entries of one event (offline-readable
+  /// once downloaded; empty before the first download).
+  Future<List<Map<String, Object?>>> rosterEntries(String eventId) async {
+    final db = await _db;
+    return db.query(
+      'closed_roster_entries',
+      where: 'event_id = ?',
+      whereArgs: [eventId],
+      orderBy: 'attendee_name ASC',
+    );
   }
 
   /// Exact indexed lookup by (event, qr_token) — instant even with
