@@ -235,6 +235,7 @@ class _S04EventDetailScreenState extends State<S04EventDetailScreen> {
       config: widget.config,
       connectivityStatus: _connectivity,
       lastSyncedAt: _lastSyncedAt,
+      testTag: 'P02 · P06 · D02',
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -252,12 +253,47 @@ class _S04EventDetailScreenState extends State<S04EventDetailScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      event.title,
-                      style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                        color: tokens.inkPrimary,
-                        fontWeight: FontWeight.w700,
-                      ),
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(
+                          child: Text(
+                            event.title,
+                            style: Theme.of(context).textTheme.titleLarge
+                                ?.copyWith(
+                                  color: tokens.inkPrimary,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 4,
+                          ),
+                          decoration: BoxDecoration(
+                            color:
+                                event.statusAt(DateTime.now().toUtc()) == 'OPEN'
+                                ? tokens.surfaceBg
+                                : tokens.inkPrimary,
+                            borderRadius: BorderRadius.circular(999),
+                            border: Border.all(color: tokens.borderControl),
+                          ),
+                          child: Text(
+                            event.statusAt(DateTime.now().toUtc()),
+                            style: TextStyle(
+                              fontSize: 11,
+                              fontWeight: FontWeight.w700,
+                              color:
+                                  event.statusAt(DateTime.now().toUtc()) ==
+                                      'OPEN'
+                                  ? tokens.inkPrimary
+                                  : tokens.inkOnAccent,
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                     const SizedBox(height: 4),
                     Text(
@@ -286,7 +322,15 @@ class _S04EventDetailScreenState extends State<S04EventDetailScreen> {
                       tokens,
                     ),
                     if (event.isPaid) ...[
-                      const SizedBox(height: 8),
+                      const SizedBox(height: 12),
+                      Text(
+                        'Resumen económico (centavos enteros)',
+                        style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                          color: tokens.inkPrimary,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
                       _row(
                         'Precio base',
                         formatCents(event.basePriceCents),

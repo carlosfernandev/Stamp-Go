@@ -179,112 +179,146 @@ class _S01AuthScreenState extends State<S01AuthScreen> {
       config: widget.config,
       showBackToEvents: false,
       connectivityStatus: _connectivity,
+      testTag: 'P01 · P02 · P04',
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(
-            'Bienvenido a StampGo',
-            style: Theme.of(context).textTheme.titleLarge?.copyWith(
+          Container(
+            padding: const EdgeInsets.all(StampGoMetrics.pagePadding),
+            decoration: BoxDecoration(
               color: tokens.inkPrimary,
-              fontWeight: FontWeight.w700,
+              borderRadius: BorderRadius.circular(StampGoMetrics.cardRadius),
             ),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            'Accede con tu cuenta para crear eventos, obtener tickets '
-            'y validar QR en puerta, incluso sin conexión.',
-            style: TextStyle(color: tokens.inkSecondary),
-          ),
-          const SizedBox(height: 16),
-          SegmentedButton<bool>(
-            segments: const [
-              ButtonSegment(value: false, label: Text('Iniciar sesión')),
-              ButtonSegment(value: true, label: Text('Crear cuenta')),
-            ],
-            selected: {_isRegister},
-            onSelectionChanged: (selection) {
-              setState(() {
-                _isRegister = selection.single;
-                _fieldErrors = const {};
-                _serverMessage = null;
-              });
-            },
-          ),
-          const SizedBox(height: 16),
-          if (_isRegister) ...[
-            TextField(
-              key: const Key('fullNameField'),
-              controller: _fullName,
-              textCapitalization: TextCapitalization.words,
-              textInputAction: TextInputAction.next,
-              decoration: _decoration('Nombre completo', 'fullName'),
-            ),
-            const SizedBox(height: 12),
-          ],
-          TextField(
-            key: const Key('emailField'),
-            controller: _email,
-            keyboardType: TextInputType.emailAddress,
-            textInputAction: TextInputAction.next,
-            decoration: _decoration('Correo electrónico', 'email'),
-          ),
-          const SizedBox(height: 12),
-          TextField(
-            key: const Key('passwordField'),
-            controller: _password,
-            obscureText: _obscurePassword,
-            keyboardType: TextInputType.visiblePassword,
-            textInputAction: TextInputAction.done,
-            onSubmitted: (_) => _submit(),
-            decoration: _decoration('Contraseña', 'password').copyWith(
-              suffixIcon: IconButton(
-                tooltip: _obscurePassword ? 'Mostrar' : 'Ocultar',
-                icon: Icon(
-                  _obscurePassword ? Icons.visibility : Icons.visibility_off,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'StampGo',
+                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                    color: tokens.inkOnAccent,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
-                onPressed: () =>
-                    setState(() => _obscurePassword = !_obscurePassword),
-              ),
+                const SizedBox(height: 4),
+                Text(
+                  'Tickets digitales con código QR y check-in en puerta '
+                  'sin conexión a Internet.',
+                  style: TextStyle(color: tokens.borderControl),
+                ),
+              ],
             ),
           ),
-          if (_serverMessage != null) ...[
-            const SizedBox(height: 16),
-            Container(
+          const SizedBox(height: 16),
+          Card(
+            child: Padding(
               padding: const EdgeInsets.all(StampGoMetrics.pagePadding),
-              decoration: BoxDecoration(
-                color: tokens.surfaceCard,
-                border: Border.all(color: tokens.borderControl),
-                borderRadius: BorderRadius.circular(StampGoMetrics.cardRadius),
-              ),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Icon(Icons.info_outline, color: tokens.inkPrimary),
-                  const SizedBox(width: StampGoMetrics.minActionGap),
-                  Expanded(
-                    child: Text(
-                      _serverMessage!,
-                      style: TextStyle(color: tokens.inkPrimary),
+                  SegmentedButton<bool>(
+                    segments: const [
+                      ButtonSegment(
+                        value: false,
+                        label: Text('Iniciar sesión'),
+                      ),
+                      ButtonSegment(value: true, label: Text('Crear cuenta')),
+                    ],
+                    selected: {_isRegister},
+                    onSelectionChanged: (selection) {
+                      setState(() {
+                        _isRegister = selection.single;
+                        _fieldErrors = const {};
+                        _serverMessage = null;
+                      });
+                    },
+                  ),
+                  const SizedBox(height: 16),
+                  if (_isRegister) ...[
+                    TextField(
+                      key: const Key('fullNameField'),
+                      controller: _fullName,
+                      textCapitalization: TextCapitalization.words,
+                      textInputAction: TextInputAction.next,
+                      decoration: _decoration('Nombre completo', 'fullName'),
+                    ),
+                    const SizedBox(height: 12),
+                  ],
+                  TextField(
+                    key: const Key('emailField'),
+                    controller: _email,
+                    keyboardType: TextInputType.emailAddress,
+                    textInputAction: TextInputAction.next,
+                    decoration: _decoration('Correo electrónico', 'email'),
+                  ),
+                  const SizedBox(height: 12),
+                  TextField(
+                    key: const Key('passwordField'),
+                    controller: _password,
+                    obscureText: _obscurePassword,
+                    keyboardType: TextInputType.visiblePassword,
+                    textInputAction: TextInputAction.done,
+                    onSubmitted: (_) => _submit(),
+                    decoration: _decoration(
+                      'Contraseña (mín. 8 caracteres)',
+                      'password',
+                    ).copyWith(
+                      suffixIcon: IconButton(
+                        tooltip: _obscurePassword ? 'Mostrar' : 'Ocultar',
+                        icon: Icon(
+                          _obscurePassword
+                              ? Icons.visibility
+                              : Icons.visibility_off,
+                        ),
+                        onPressed: () => setState(
+                          () => _obscurePassword = !_obscurePassword,
+                        ),
+                      ),
+                    ),
+                  ),
+                  if (_serverMessage != null) ...[
+                    const SizedBox(height: 16),
+                    Container(
+                      padding: const EdgeInsets.all(StampGoMetrics.pagePadding),
+                      decoration: BoxDecoration(
+                        color: tokens.surfaceBg,
+                        border: Border.all(color: tokens.borderControl),
+                        borderRadius: BorderRadius.circular(
+                          StampGoMetrics.cardRadius,
+                        ),
+                      ),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Icon(Icons.info_outline, color: tokens.inkPrimary),
+                          const SizedBox(width: StampGoMetrics.minActionGap),
+                          Expanded(
+                            child: Text(
+                              _serverMessage!,
+                              style: TextStyle(color: tokens.inkPrimary),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                  const SizedBox(height: 20),
+                  FilledButton.icon(
+                    onPressed: _submitting ? null : _submit,
+                    icon: _submitting
+                        ? const SizedBox(
+                            width: 20,
+                            height: 20,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
+                        : const Icon(Icons.login),
+                    label: Text(
+                      _submitting
+                          ? 'Verificando…'
+                          : (_isRegister ? 'Crear cuenta' : 'Iniciar sesión'),
                     ),
                   ),
                 ],
               ),
-            ),
-          ],
-          const SizedBox(height: 20),
-          FilledButton.icon(
-            onPressed: _submitting ? null : _submit,
-            icon: _submitting
-                ? const SizedBox(
-                    width: 20,
-                    height: 20,
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  )
-                : const Icon(Icons.login),
-            label: Text(
-              _submitting
-                  ? 'Verificando…'
-                  : (_isRegister ? 'Crear cuenta' : 'Iniciar sesión'),
             ),
           ),
           if (_hasStoredSession) ...[

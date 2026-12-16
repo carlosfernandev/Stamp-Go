@@ -210,17 +210,28 @@ class _S06CheckinScannerScreenState extends State<S06CheckinScannerScreen> {
       title: 'S06 · Escáner Check-in',
       config: widget.config,
       connectivityStatus: _connectivity,
+      testTag: 'P03 · P05 · P07 · D01',
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Row(
             children: [
               Expanded(
-                child: Text(
-                  'Ingresados: ${stats?.used ?? 0}/${stats?.total ?? 0}',
-                  style: TextStyle(color: tokens.inkPrimary),
+                child: Card(
+                  child: Padding(
+                    padding: const EdgeInsets.all(12),
+                    child: Text(
+                      'Ingresados: ${stats?.used ?? 0}/${stats?.total ?? 0}',
+                      style: TextStyle(
+                        color: tokens.inkPrimary,
+                        fontWeight: FontWeight.w700,
+                        fontFeatures: const [FontFeature.tabularFigures()],
+                      ),
+                    ),
+                  ),
                 ),
               ),
+              const SizedBox(width: StampGoMetrics.minActionGap),
               Chip(
                 label: Text('Pendientes sync: ${stats?.pendingSync ?? 0}'),
                 avatar: const Icon(Icons.sync_problem_outlined, size: 18),
