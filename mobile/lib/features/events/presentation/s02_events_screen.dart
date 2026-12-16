@@ -6,6 +6,9 @@ import '../../../core/connectivity/connectivity_probe.dart';
 import '../../../core/router/app_routes.dart';
 import '../../../core/theme/stampgo_tokens.dart';
 import '../../../shared/widgets/stampgo_scaffold.dart';
+import '../../auth/data/repositories/auth_repository_impl.dart';
+import '../../auth/domain/auth_repository.dart';
+import '../../auth/presentation/logout_flow.dart';
 import '../data/repositories/events_repository_impl.dart';
 import '../domain/event.dart';
 import '../domain/events_repository.dart';
@@ -23,10 +26,16 @@ String formatCents(int cents) {
 /// Offline/server-down: navigates the complete local cache with banner
 /// and real `lastSyncedAt`; a failed refresh keeps the old snapshot.
 class S02EventsScreen extends StatefulWidget {
-  const S02EventsScreen({super.key, required this.config, this.repository});
+  const S02EventsScreen({
+    super.key,
+    required this.config,
+    this.repository,
+    this.authRepository,
+  });
 
   final AppConfig config;
   final EventsRepository? repository;
+  final AuthRepository? authRepository;
 
   @override
   State<S02EventsScreen> createState() => _S02EventsScreenState();
@@ -34,6 +43,7 @@ class S02EventsScreen extends StatefulWidget {
 
 class _S02EventsScreenState extends State<S02EventsScreen> {
   late final EventsRepository _repository;
+  late final AuthRepository _authRepository;
   EventsReadResult? _result;
   String? _currentUserId;
   bool _loading = true;
@@ -45,6 +55,8 @@ class _S02EventsScreenState extends State<S02EventsScreen> {
     super.initState();
     _repository =
         widget.repository ?? EventsRepositoryImpl.create(widget.config);
+    _authRepository =
+        widget.authRepository ?? AuthRepositoryImpl.create(widget.config);
     _load();
   }
 
@@ -104,6 +116,7 @@ class _S02EventsScreenState extends State<S02EventsScreen> {
       showBackToEvents: false,
       connectivityStatus: _result?.connectivity,
       lastSyncedAt: _result?.lastSyncedAt,
+      onLogout: () => confirmAndLogout(context, _authRepository),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

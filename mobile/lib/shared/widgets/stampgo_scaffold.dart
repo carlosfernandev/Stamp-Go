@@ -18,6 +18,7 @@ class StampGoScaffold extends StatelessWidget {
     this.bottomNavigationBar,
     this.connectivityStatus,
     this.lastSyncedAt,
+    this.onLogout,
   });
 
   final String title;
@@ -33,17 +34,35 @@ class StampGoScaffold extends StatelessWidget {
   /// `lastSyncedAt` shown next to the banner state (tabular seal).
   final DateTime? lastSyncedAt;
 
+  /// When non-null, the app bar shows the account menu with
+  /// «Cerrar sesión» (RF-005) — the entry point to the logout flow.
+  final VoidCallback? onLogout;
+
   @override
   Widget build(BuildContext context) {
     final tokens = context.tokens;
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(
-          title,
-          overflow: TextOverflow.ellipsis,
-        ),
+        title: Text(title, overflow: TextOverflow.ellipsis),
         actions: [
+          if (onLogout != null)
+            PopupMenuButton<String>(
+              tooltip: 'Cuenta',
+              onSelected: (value) {
+                if (value == 'logout') onLogout!();
+              },
+              itemBuilder: (context) => const [
+                PopupMenuItem(
+                  value: 'logout',
+                  child: ListTile(
+                    leading: Icon(Icons.logout),
+                    title: Text('Cerrar sesión'),
+                    contentPadding: EdgeInsets.zero,
+                  ),
+                ),
+              ],
+            ),
           if (showBackToEvents)
             IconButton(
               tooltip: 'Ir a Eventos',
@@ -65,7 +84,10 @@ class StampGoScaffold extends StatelessWidget {
                 ),
                 child: Row(
                   children: [
-                    Icon(Icons.warning_amber_rounded, color: tokens.inkOnAccent),
+                    Icon(
+                      Icons.warning_amber_rounded,
+                      color: tokens.inkOnAccent,
+                    ),
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
