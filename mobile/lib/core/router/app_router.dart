@@ -40,6 +40,7 @@ GoRouter buildAppRouter({
         builder: (context, state) => S03ManageEventScreen(
           config: config,
           eventId: state.uri.queryParameters['eventId'],
+          probe: ConnectivityProbe(config: config),
         ),
       ),
       GoRoute(
@@ -53,7 +54,10 @@ GoRouter buildAppRouter({
       GoRoute(
         path: AppRoutes.tickets,
         name: 's05-my-tickets',
-        builder: (context, state) => S05MyTicketsScreen(config: config),
+        builder: (context, state) => S05MyTicketsScreen(
+          config: config,
+          probe: ConnectivityProbe(config: config),
+        ),
       ),
       GoRoute(
         path: AppRoutes.checkinPattern,
@@ -61,6 +65,7 @@ GoRouter buildAppRouter({
         builder: (context, state) => S06CheckinScannerScreen(
           config: config,
           eventId: state.pathParameters['eventId'] ?? 'demo-event',
+          probe: ConnectivityProbe(config: config),
         ),
       ),
     ],

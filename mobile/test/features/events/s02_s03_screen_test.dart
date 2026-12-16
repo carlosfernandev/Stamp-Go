@@ -6,6 +6,8 @@ import 'package:stampgo/core/connectivity/connectivity_probe.dart';
 import 'package:stampgo/core/theme/stampgo_theme.dart';
 import 'package:stampgo/features/events/domain/event.dart';
 import 'package:stampgo/features/events/domain/event_failure.dart';
+import 'package:stampgo/features/auth/domain/auth_repository.dart';
+import 'package:stampgo/features/auth/domain/auth_session.dart';
 import 'package:stampgo/features/events/domain/events_repository.dart';
 import 'package:stampgo/features/events/presentation/s02_events_screen.dart';
 import 'package:stampgo/features/events/presentation/s03_manage_event_screen.dart';
@@ -123,7 +125,40 @@ class _FakeEventsRepository implements EventsRepository {
       DateTime(2026, 12, 15, 10, 30);
 }
 
-Widget _routerApp(_FakeEventsRepository repo, {String? manageEventId}) {
+class _FakeAuthRepository implements AuthRepository {
+  int logoutCalls = 0;
+
+  @override
+  Future<AuthSession> register({
+    required String fullName,
+    required String email,
+    required String password,
+  }) async => throw UnimplementedError();
+
+  @override
+  Future<AuthSession> login({
+    required String email,
+    required String password,
+  }) async => throw UnimplementedError();
+
+  @override
+  Future<AuthSession?> restoreSession({DateTime? nowUtc}) async => null;
+
+  @override
+  Future<int> pendingSyncCount() async => 0;
+
+  @override
+  Future<int> logout() async {
+    logoutCalls++;
+    return 0;
+  }
+}
+
+Widget _routerApp(
+  _FakeEventsRepository repo, {
+  String? manageEventId,
+  _FakeAuthRepository? authRepository,
+}) {
   final config = AppConfig.fromRaw('https://stampgo-api.ejemplo.org');
   return MaterialApp.router(
     theme: buildStampGoTheme(),
@@ -132,8 +167,11 @@ Widget _routerApp(_FakeEventsRepository repo, {String? manageEventId}) {
       routes: [
         GoRoute(
           path: '/events',
-          builder: (context, state) =>
-              S02EventsScreen(config: config, repository: repo),
+          builder: (context, state) => S02EventsScreen(
+            config: config,
+            repository: repo,
+            authRepository: authRepository,
+          ),
         ),
         GoRoute(
           path: '/events/manage',
@@ -152,6 +190,11 @@ Widget _routerApp(_FakeEventsRepository repo, {String? manageEventId}) {
           path: '/events/:eventId/checkin',
           builder: (context, state) =>
               const Scaffold(body: Text('S06 · Escáner')),
+        ),
+        GoRoute(
+          path: '/auth',
+          builder: (context, state) =>
+              const Scaffold(body: Text('S01 · Acceso')),
         ),
         GoRoute(
           path: '/tickets',
@@ -332,5 +375,24 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 50));
     expect(find.text('S06 · Escáner'), findsOneWidget);
+  });
+
+  testWidgets('S02 account menu logs out and returns to S01 (D03 entry)',
+      (tester) async {
+    final repo = _FakeEventsRepository()..events = [mine];
+    final auth = _FakeAuthRepository();
+    await _pump(tester, _routerApp(repo, authRepository: auth));
+
+    await tester.tap(find.byIcon(Icons.more_vert));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.text('Cerrar sesión'), findsOneWidget);
+
+    await tester.tap(find.text('Cerrar sesión'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+
+    expect(auth.logoutCalls, 1);
+    expect(find.text('S01 · Acceso'), findsOneWidget);
   });
 }
