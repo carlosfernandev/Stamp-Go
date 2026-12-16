@@ -64,12 +64,12 @@ docker compose --env-file .env.example exec -T stampgo-api pytest -v
 # Analizar y probar cliente móvil Flutter (en host o vía contenedor Flutter)
 cd mobile && flutter analyze && flutter test
 
-# Compilar stampgo.apk sin SDK local y servirla por Wi-Fi para descarga directa en Android
-mkdir -p dist && docker run --rm --userns=keep-id --security-opt label=disable -v "$PWD/mobile:/workspace/mobile" -v "$PWD/dist:/workspace/dist" -w /workspace/mobile ghcr.io/cirruslabs/flutter:stable sh -c "flutter pub get && flutter build apk --release --dart-define=API_BASE_URL=http://<TU_IP_LAN>:8000 && cp build/app/outputs/flutter-apk/app-release.apk /workspace/dist/stampgo.apk"
+# Compilar stampgo.apk (definitivo STG-16) y servirla por Wi-Fi para descarga directa en Android
+API_BASE_URL=http://<TU_IP_LAN>:8000 ./scripts/build-apk.sh
 ./scripts/serve-apk.sh 8080
 ```
 
-> Pendiente registrar el comando definitivo de `flutter build apk --release` al cerrar `STG-16`.
+> Comando definitivo de compilación (`STG-16`, verificado): `API_BASE_URL=… ./scripts/build-apk.sh` ejecuta `flutter pub get && flutter build apk --release --dart-define=API_BASE_URL=…` y copia el binario a `dist/stampgo.apk`. Requiere `flutter doctor` en verde (Android toolchain); la URL viaja inyectada, nunca quemada en código. La vía efímera con contenedor Flutter-from-Dockerfile (`mobile/Dockerfile.builder`, perfil Compose `--profile build`) sigue siendo la alternativa sin SDK local.
 
 ## Al terminar un cambio
 
