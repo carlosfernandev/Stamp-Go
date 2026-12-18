@@ -141,8 +141,8 @@ docker compose --env-file .env.example start stampgo-api
 ### Pruebas automatizadas
 
 ```bash
-# Backend (70 tests)
-cd backend && pytest
+# Backend (70 tests, contra PostgreSQL 16 real en Docker)
+docker compose --env-file .env.example exec -T stampgo-api pytest -v
 
 # Cliente móvil (106 tests)
 cd mobile && flutter analyze && flutter test
@@ -202,7 +202,7 @@ Stamp-Go/
 - **Base local SQLite ACID (`stampgo_local.db` vía `sqflite`):**
   - `cached_events`: catálogo y eventos propios cacheados para consulta offline (`S02`, `S04`).
   - `my_tickets`: tickets confirmados del usuario autenticado (`S05`).
-  - `event_roster_entries`: padrón cerrado descargado tras el corte, con índice único **`idx_roster_event_qr`** para validación instantánea en puerta (`S06`).
+  - `closed_roster_entries`: padrón cerrado descargado tras el corte, con índice único **`idx_roster_event_qr`** para validación instantánea en puerta (`S06`).
   - `checkin_sync_queue`: cola persistente de ingresos (`PENDING_SYNC` → `SYNCED`) con `operation_id` UUID.
   - `sync_metadata`: sello real de última sincronización (`lastSyncedAt`).
 - **Almacén seguro de sesión (`flutter_secure_storage` / Android Keystore):** guarda exclusivamente el token JWT, identidad del usuario y expiración, separado de SQLite.
@@ -262,7 +262,7 @@ Suites automatizadas verificadas en el repositorio: **70 tests `pytest`** en bac
 ### Limitaciones conocidas (v1.0)
 - **Único punto autorizado de check-in en puerta:** el padrón cerrado se opera offline desde un único dispositivo autorizado para evitar conflictos distribuidos sin red en v1.0.
 - **Pasarela simbólica:** los pagos usan perfiles deterministas de tarjeta de prueba sin procesamiento financiero real (`RN-17`).
-- **Firma de compilación local:** los builds locales usan la firma de plantilla sin subir `.keystore`/`.jks` al repositorio (`RNF07`).
+- **Firma de la release:** el APK publicado en GitHub Releases (`v1.0.0`) va firmado con una keystore **local generada fuera del repositorio** (referenciada por `android/key.properties`, gitignorado — ninguna clave entra a git, `RNF07`); sin ese archivo, el build de release usa la firma de depuración del template para desarrollo local. Quien mantenga la app debe custodiar esa keystore: sin ella no se puede publicar una actualización con la misma firma.
 
 ### Funcionalidades adicionales implementadas
 - **Escritura offline en puerta con cola persistente e idempotencia (`STG-07`, `STG-15`):** `operation_id` único y transición monotónica `ISSUED → USED` preservando `checked_in_at` original.
@@ -277,7 +277,7 @@ Suites automatizadas verificadas en el repositorio: **70 tests `pytest`** en bac
 - **GitHub Releases (`v1.0.0`):** <https://github.com/carlosfernandev/Stamp-Go/releases/tag/v1.0.0>
 - **Descarga directa (`stampgo.apk`):** <https://github.com/carlosfernandev/Stamp-Go/releases/download/v1.0.0/stampgo.apk>
 
-> *(Nota: el binario `stampgo.apk` se adjunta al publicar la Release `v1.0.0` en GitHub como cierre de `STG-19`.)*
+> Binario verificado en público sin sesión iniciada (descarga directa 302 → asset, SHA-256 coincidente con el `dist/stampgo.apk` de la compilación local). La URL del backend embebida en esta APK de release es la LAN de la sesión de evidencias; cualquier otro entorno debe recompilar con su `API_BASE_URL` vía `scripts/build-apk.sh` (punto 5).
 
 ---
 
