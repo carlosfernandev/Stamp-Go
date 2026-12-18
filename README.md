@@ -277,7 +277,7 @@ Suites automatizadas verificadas en el repositorio: **70 tests `pytest`** en bac
 - **GitHub Releases (`v1.0.0`):** <https://github.com/carlosfernandev/Stamp-Go/releases/tag/v1.0.0>
 - **Descarga directa (`stampgo.apk`):** <https://github.com/carlosfernandev/Stamp-Go/releases/download/v1.0.0/stampgo.apk>
 
-> *(Nota: el binario `stampgo.apk` se adjunta al publicar la Release `v1.0.0` en GitHub como cierre de `STG-19`.)*
+> Binario verificado en público sin sesión iniciada (descarga directa 302 → asset, SHA-256 coincidente con el `dist/stampgo.apk` de la compilación local). La URL del backend embebida en esta APK de release es la LAN de la sesión de evidencias; cualquier otro entorno debe recompilar con su `API_BASE_URL` vía `scripts/build-apk.sh` (punto 5).
 
 ---
 
