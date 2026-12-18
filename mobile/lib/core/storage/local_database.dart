@@ -1,4 +1,6 @@
+import 'package:flutter/foundation.dart';
 import 'package:sqflite/sqflite.dart';
+import 'package:sqflite_common_ffi_web/sqflite_ffi_web.dart';
 
 /// Local SQLite database (`stampgo_local.db`), schema v1 per SAD/03 §3.2.
 ///
@@ -24,8 +26,11 @@ class LocalDatabase {
   Future<Database> open() async {
     final existing = _db;
     if (existing != null && existing.isOpen) return existing;
-    final factory = this.factory ?? databaseFactory;
-    final path = this.path ?? '${await getDatabasesPath()}/$databaseName';
+    final factory =
+        this.factory ?? (kIsWeb ? databaseFactoryFfiWeb : databaseFactory);
+    final path =
+        this.path ??
+        (kIsWeb ? databaseName : '${await getDatabasesPath()}/$databaseName');
     _db = await factory.openDatabase(
       path,
       options: OpenDatabaseOptions(
